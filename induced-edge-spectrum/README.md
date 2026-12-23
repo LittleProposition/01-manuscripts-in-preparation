@@ -1,10 +1,17 @@
 # Intervals in the induced edge spectrum of a graph
 
-[Read the PDF](./main.pdf) · [Read the LaTeX manuscript](./main.tex)
+[Read the article summary](https://littleproposition.github.io/01-manuscripts-in-preparation/induced-edge-spectrum/)
 
-## Overview
+[Read the PDF](https://littleproposition.github.io/01-manuscripts-in-preparation/induced-edge-spectrum/main.pdf) · [Read the LaTeX manuscript](./main.tex)
 
-This manuscript gives a proposed proof of a near-full interval theorem for induced edge counts in graphs with small clique and independence numbers.
+This preliminary manuscript awaits independent verification.
+
+## Original problem
+
+How small must the largest homogeneous set of a graph be to guarantee that induced subgraphs realise every edge count up to a fixed fraction of the total? Kwan, Sah, Sauermann and Sawhney proved a near-full interval theorem for logarithmic homogeneous sets. Can one allow a small linear bound?
+
+- [Alon, Krivelevich and Sudakov, Induced subgraphs of prescribed size, Conjecture 1.2 (2003)](https://doi.org/10.1002/jgt.10117)
+- [Kwan, Sah, Sauermann and Sawhney, Anticoncentration in Ramsey graphs and a proof of the Erdős–McKay conjecture, Theorem 1.1 (2023)](https://arxiv.org/abs/2208.02874)
 
 ## Main result
 
@@ -18,7 +25,13 @@ $$
 
 Equivalently, the conclusion holds for every fixed $\varepsilon>0$ along graph sequences with $q(G)=o(n)$.
 
-The argument uses a container reduction, exchanges on homogeneous sets, and local estimates for quadratic polynomials in independent vertex choices. It relates to the work of Alon, Krivelevich and Sudakov on induced subgraphs of prescribed size and that of Kwan, Sah, Sauermann and Sawhney on the Erdős–McKay conjecture.
+## Scope
+
+Conjecture 1.2 of Alon, Krivelevich and Sudakov asks for an initial interval of length proportional to e(G) under the specific bound max{α(G), ω(G)} ≤ n/4.
+
+## Proof method
+
+The proof combines graph containers, exchanges on homogeneous sets and local estimates for quadratic polynomials in independent random variables.
 
 ## Keywords
 

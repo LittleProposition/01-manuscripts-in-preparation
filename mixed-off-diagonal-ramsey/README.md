@@ -1,19 +1,19 @@
 # Common Independent Sets in Graphs with Different Forbidden Cliques
 
+[Read the article summary](https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/)
+
 **Manuscript:** *Common independent sets in $K_{s_1}$-free, $\ldots$, $K_{s_k}$-free graphs.*
 
-[Read the PDF](./common_independent_sets_mixed_cliques.pdf) · [Read the LaTeX manuscript](./common_independent_sets_mixed_cliques.tex)
+[Read the PDF](https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/common_independent_sets_mixed_cliques.pdf) · [Read the LaTeX manuscript](./common_independent_sets_mixed_cliques.tex)
 
-## Overview
+## Original problem
 
-This is a preliminary research manuscript on **multicolour off-diagonal Ramsey numbers**
-$r(s_1,\ldots,s_k,t)$ for fixed integers $k\ge 1$ and
-$s_1,\ldots,s_k\ge 3$.
+For fixed k ≥ 1 and fixed integers s₁,…,sₖ ≥ 3, how large is the off-diagonal Ramsey number r(s₁,…,sₖ,t) as t grows? Equivalently, how small can the largest common independent set be in k graphs on the same vertices when graph i contains no clique of size sᵢ?
 
-The equivalent graph problem is to construct graphs
-$G_1,\ldots,G_k$ on a common vertex set, where each $G_i$ is
-$K_{s_i}$-free, while the union $G_1\cup\cdots\cup G_k$ has
-a small independence number.
+- [He and Wigderson, Multicolor Ramsey numbers via pseudorandom graphs, Appendix B (2020)](https://arxiv.org/abs/1910.06287v3)
+- [Bradač, Off-diagonal Ramsey numbers](https://arxiv.org/abs/2605.28793v3)
+- [SharpLogRamsey, selected-step theorem](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/SharpRamsey/Marking/SelectedStep.lean)
+- [SYnThesis-416, Off-Diagonal Ramsey Bounds](https://github.com/SYnThesis-416/Off-Diagonal-Ramsey-Bounds)
 
 ## Main result
 
@@ -46,9 +46,6 @@ Examples of the general formula include:
 - The four-colour Ramsey number
   $r(3,4,5,t)=t^7/(\log t)^{6+o(1)}$.
 
-All the small clique sizes and the number of colours are **fixed**;
-the statement does not address parameters growing with $t$.
-
 ## Relation to previous work
 
 For each forbidden clique size $s_i\ge4$, the manuscript
@@ -67,6 +64,10 @@ For forbidden clique sizes $s_i=3$, the manuscript uses a
 triangle-free independent-set counting result of
 Andrades, Campos and Morris. The final upper bound
 is attributed to He and Wigderson.
+
+## Scope
+
+The number of colours and all small clique sizes are fixed as $t$ tends to infinity. See the related work below for stronger bounds.
 
 ## Outline of the argument
 
@@ -115,7 +116,6 @@ single-colour compression; orthogonal rectangles; rectangle occupancy;
 rectangle peeling; projection-closed covering families;
 He--Wigderson upper bound; Andrades--Campos--Morris;
 OpenAI SharpLogRamsey.
-
 
 ## AI assistance
 

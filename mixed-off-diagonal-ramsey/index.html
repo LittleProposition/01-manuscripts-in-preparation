@@ -1,92 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>r(s1,...,sk,t) | Common Independent Sets in K_s-Free Graphs | Ramsey Theory Draft</title>
-  <meta name="description" content="Research manuscript on multicolour off-diagonal Ramsey numbers r(s1,...,sk,t), common independent sets in K_s-free graphs, mixed forbidden clique sizes, entropy compression and rectangle occupancy.">
-  <meta name="keywords" content="off-diagonal Ramsey numbers, multicolour Ramsey numbers, multicolor Ramsey numbers, generalized Ramsey numbers, mixed Ramsey numbers, r(s1,...,sk,t), r(3,4,t), r(4,4,t), r(3,4,5,t), K_s-free graphs, common independent sets, entropy compression, orthogonal rectangles, rectangle occupancy, triangle-free graphs, projection-closed covering families">
-  <meta name="robots" content="index,follow">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Common Independent Sets in Graphs with Different Forbidden Cliques">
-  <meta property="og:description" content="Preliminary draft on multicolour off-diagonal Ramsey numbers r(s1,...,sk,t) and entropy compression for graphs forbidding different cliques.">
-  <meta property="og:url" content="https://github.com/LittleProposition/mixed-off-diagonal-ramsey">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "Common independent sets in K_{s_1}-free, ..., K_{s_k}-free graphs",
-    "description": "Preliminary research manuscript on mixed multicolour off-diagonal Ramsey numbers and common independent sets in graphs with different forbidden clique sizes.",
-    "dateModified": "2026-10-09",
-    "isAccessibleForFree": true,
-    "url": "https://github.com/LittleProposition/mixed-off-diagonal-ramsey",
-    "keywords": ["off-diagonal Ramsey numbers","multicolour Ramsey numbers","r(s1,...,sk,t)","r(3,4,t)","r(4,4,t)","K_s-free graphs","common independent sets","entropy compression","orthogonal rectangles","projection-closed covering families"]
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed off-diagonal Ramsey numbers | LittleProposition</title>
+<link rel="canonical" href="https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/">
+<link rel="stylesheet" href="../article.css">
+<link rel="alternate" type="application/pdf" href="https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/common_independent_sets_mixed_cliques.pdf">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<meta name="description" content="The draft gives the logarithmic exponent for multicolour Ramsey numbers r(s₁,…,sₖ,t) with fixed clique sizes, including r(3,4,t) and r(4,4,t).">
+<meta name="robots" content="index,follow">
+<meta name="citation_title" content="Common independent sets in K_{s₁}-free, …, K_{sₖ}-free graphs">
+<meta name="citation_author" content="Anonymous">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/">
+<meta name="citation_pdf_url" content="https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/common_independent_sets_mixed_cliques.pdf">
+<meta name="citation_keywords" content="mixed Ramsey numbers, off-diagonal Ramsey theory, multicolor Ramsey numbers, common independent sets, entropy compression">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Common independent sets in K_{s₁}-free, …, K_{sₖ}-free graphs">
+<meta property="og:description" content="The draft gives the logarithmic exponent for multicolour Ramsey numbers r(s₁,…,sₖ,t) with fixed clique sizes, including r(3,4,t) and r(4,4,t).">
+<meta property="og:url" content="https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/#article",
+  "url": "https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/",
+  "mainEntityOfPage": "https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/",
+  "headline": "Common independent sets in K_{s₁}-free, …, K_{sₖ}-free graphs",
+  "description": "The draft gives the logarithmic exponent for multicolour Ramsey numbers r(s₁,…,sₖ,t) with fixed clique sizes, including r(3,4,t) and r(4,4,t).",
+  "abstract": "Fix k ≥ 1 and s₁,…,sₖ ≥ 3. Let S = ∑ᵢ(sᵢ − 2). For each ε > 0, the draft gives a lower bound of c t^(S+1)/(log t)^(S+ε) for all sufficiently large t, where c > 0 depends on the fixed parameters and ε. Together with the upper bound of He and Wigderson, this gives r(s₁,…,sₖ,t) = t^(S+1)/(log t)^(S+o(1)).",
+  "inLanguage": "en",
+  "creativeWorkStatus": "Working draft",
+  "datePublished": "2026",
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "LittleProposition",
+    "url": "https://github.com/LittleProposition"
+  },
+  "keywords": [
+    "mixed Ramsey numbers",
+    "off-diagonal Ramsey theory",
+    "multicolor Ramsey numbers",
+    "common independent sets",
+    "entropy compression"
+  ],
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "He and Wigderson, Multicolor Ramsey numbers via pseudorandom graphs, Appendix B (2020)",
+      "url": "https://arxiv.org/abs/1910.06287v3"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Bradač, Off-diagonal Ramsey numbers",
+      "url": "https://arxiv.org/abs/2605.28793v3"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "SharpLogRamsey, selected-step theorem",
+      "url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/SharpRamsey/Marking/SelectedStep.lean"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "SYnThesis-416, Off-Diagonal Ramsey Bounds",
+      "url": "https://github.com/SYnThesis-416/Off-Diagonal-Ramsey-Bounds"
+    }
+  ],
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/common_independent_sets_mixed_cliques.pdf",
+    "encodingFormat": "application/pdf"
   }
-  </script>
-  <style>
-    body {max-width:850px;margin:50px auto;padding:0 25px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;color:#222;background:#fff}
-    nav {margin-bottom:32px;padding-bottom:10px;border-bottom:1px solid #ddd}
-    nav a {margin-right:22px}
-    a {color:#1769aa;text-decoration:none}
-    a:hover {text-decoration:underline}
-    h1 {font-size:30px;line-height:1.3;margin-bottom:6px}
-    h2 {font-size:21px;margin-top:34px;padding-bottom:6px;border-bottom:1px solid #ddd}
-    .muted {color:#555}
-    .formula {font:20px Georgia,"Times New Roman",serif;text-align:center;margin:25px 0;overflow-wrap:anywhere}
-    .keywords {font-size:16px;color:#444}
-    footer {border-top:1px solid #ddd;padding-top:14px;margin-top:42px}
-    @media(max-width:600px){h1{font-size:25px}.formula{font-size:17px}}
-  </style>
+}
+</script>
 </head>
 <body>
-  <main>
-    <article>
-      <h1>Common Independent Sets in K<sub>s<sub>1</sub></sub>-Free, …, K<sub>s<sub>k</sub></sub>-Free Graphs</h1>
-      <p class="muted">Research draft · source revised October 8, 2026 · preliminary and unrefereed</p>
-      <p>
-        <a href="common_independent_sets_mixed_cliques.pdf">Read the PDF</a> ·
-        <a href="common_independent_sets_mixed_cliques.tex">Read the LaTeX manuscript</a> ·
-        <a href="README.md">Detailed overview, proof outline and keywords</a>
-      </p>
-      <h2>Overview</h2>
-      <p>The manuscript considers <strong>multicolour off-diagonal Ramsey numbers</strong>
-      <strong>r(s<sub>1</sub>,…,s<sub>k</sub>,t)</strong>, with a fixed number of
-      colours and fixed forbidden clique sizes <strong>s<sub>i</sub> ≥ 3</strong>.
-      Equivalently, it studies <strong>common independent sets</strong> in a family of
-      graphs where the i-th graph is <strong>K<sub>s<sub>i</sub></sub>-free</strong>.</p>
-      <h2>Main result</h2>
-      <p>Put <strong>S = ∑<sub>i=1</sub><sup>k</sup>(s<sub>i</sub> − 2)</strong>.
-      For fixed parameters and every ε &gt; 0, the draft claims
-      a constant c &gt; 0 with</p>
-      <p class="formula">r(s<sub>1</sub>,…,s<sub>k</sub>,t) ≥ c t<sup>S+1</sup>/(log t)<sup>S+ε</sup>.</p>
-      <p>Combining with the cited He–Wigderson upper bound gives the claimed
-      logarithmic-exponent asymptotic</p>
-      <p class="formula">r(s<sub>1</sub>,…,s<sub>k</sub>,t) = t<sup>S+1</sup>/(log t)<sup>S+o(1)</sup>.</p>
-      <p>Special cases include <strong>r(3,4,t)</strong> and <strong>r(4,4,t)</strong>.
-      The parameter k and the clique sizes are fixed as t tends to infinity.</p>
-      <h2>Methods and previous work</h2>
-      <p>The argument uses Bradač's ordered projective flag construction,
-      entropy bounds on forward independent tuples, and an external
-      single-colour compression theorem from
-      <a href="https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/SharpRamsey">OpenAI's formal SharpLogRamsey source</a>.
-      Rectangle peeling removes an orthogonal-rectangle occupancy
-      restriction for the desired covering reduction. Projection-closed
-      covering families support a multicolour induction.
-      Colours forbidding triangles are handled using an independent-set
-      counting theorem of Andrades, Campos and Morris.</p>
-      <h2>Keywords</h2>
-      <p class="keywords">Off-diagonal Ramsey numbers; mixed Ramsey numbers; multicolour Ramsey numbers;
-      multicolor Ramsey numbers; generalized Ramsey theory; r(s1,...,sk,t);
-      r(3,4,t); r(4,4,t); K_s-free graphs; K4-free graphs; common independent sets;
-      finite projective geometry; ordered flag digraphs; Bradač construction;
-      Shannon entropy; entropy compression; one-colour compression;
-      orthogonal rectangles; rectangle occupancy; triangle-free graphs;
-      projection-closed covering families; probabilistic combinatorics.</p>
-      <h2>Status and AI assistance</h2>
-      <p>This is a preliminary manuscript awaiting independent verification;
-      the cited external compression theorem has not been reproved here.
-      This manuscript was produced by GPT-6 under the author's guidance.</p>
-    </article>
-  </main>
+<main>
+<nav aria-label="Repository"><a href="https://github.com/LittleProposition/01-manuscripts-in-preparation">Manuscripts in preparation</a> <span aria-hidden="true">/</span> <a href="https://github.com/LittleProposition/01-manuscripts-in-preparation/blob/main/mixed-off-diagonal-ramsey/README.md">Project notes</a></nav>
+<article>
+<header>
+<p class="status">Working draft · Anonymous manuscript · 2026</p>
+<h1>Common independent sets in K<sub>s₁</sub>-free, …, K<sub>sₖ</sub>-free graphs</h1>
+<p class="lead">The draft gives the logarithmic exponent for multicolour Ramsey numbers r(s₁,…,sₖ,t) with fixed clique sizes, including r(3,4,t) and r(4,4,t).</p>
+<div class="resources"><a href="https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/common_independent_sets_mixed_cliques.pdf">Read PDF</a>
+<a href="https://github.com/LittleProposition/01-manuscripts-in-preparation/blob/main/mixed-off-diagonal-ramsey/common_independent_sets_mixed_cliques.tex">LaTeX</a>
+<a href="https://github.com/LittleProposition/01-manuscripts-in-preparation/blob/main/mixed-off-diagonal-ramsey/README.md">Project notes</a></div>
+</header>
+<section><h2>Original problem</h2>
+<p>For fixed k ≥ 1 and fixed integers s₁,…,sₖ ≥ 3, how large is the off-diagonal Ramsey number r(s₁,…,sₖ,t) as t grows? Equivalently, how small can the largest common independent set be in k graphs on the same vertices when graph i contains no clique of size sᵢ?</p></section>
+<section class="result"><h2>Main result</h2>
+<p>Fix k ≥ 1 and s₁,…,sₖ ≥ 3. Let S = ∑ᵢ(sᵢ − 2). For each ε &gt; 0, the draft gives a lower bound of c t<sup>S+1</sup>/(log t)<sup>S+ε</sup> for all sufficiently large t, where c &gt; 0 depends on the fixed parameters and ε. Together with the upper bound of He and Wigderson, this gives r(s₁,…,sₖ,t) = t<sup>S+1</sup>/(log t)<sup>S+o(1)</sup>.</p></section>
+<section><h2>Scope</h2>
+<p>The clique sizes and number of colours stay fixed. The draft determines the logarithmic exponent. The linked work of SYnThesis-416 gives a stronger lower bound.</p></section>
+<section><h2>Proof method</h2>
+<p>The proof uses Bradač’s ordered flag graphs, entropy bounds and a multicolour induction. It relies on the single-colour compression theorem in OpenAI’s SharpLogRamsey source. The draft takes that theorem as an external input.</p></section>
+<section><h2>Sources and related work</h2>
+<ul class="references">
+<li><a href="https://arxiv.org/abs/1910.06287v3">He and Wigderson, Multicolor Ramsey numbers via pseudorandom graphs, Appendix B (2020)</a></li>
+<li><a href="https://arxiv.org/abs/2605.28793v3">Bradač, Off-diagonal Ramsey numbers</a></li>
+<li><a href="https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/SharpRamsey/Marking/SelectedStep.lean">SharpLogRamsey, selected-step theorem</a></li>
+<li><a href="https://github.com/SYnThesis-416/Off-Diagonal-Ramsey-Bounds">SYnThesis-416, Off-Diagonal Ramsey Bounds</a></li>
+</ul></section>
+<footer>
+<p><strong>Manuscript status.</strong> This page summarises a preliminary manuscript. Its claims await independent verification.</p>
+<p><strong>AI assistance.</strong> The author used GPT-6 series models and is checking the argument, including the external compression result.</p>
+<p><a href="https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/">Permanent article link</a> · <a href="https://github.com/LittleProposition/01-manuscripts-in-preparation">GitHub repository</a></p>
+</footer>
+</article>
+</main>
 </body>
 </html>

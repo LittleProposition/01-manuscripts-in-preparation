@@ -1,0 +1,15 @@
+# Manuscripts in preparation
+
+> Anonymous research manuscripts from LittleProposition. These preliminary claims await independent verification.
+
+## Research articles
+
+- [Mixed off-diagonal Ramsey numbers](https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/) — The draft gives the logarithmic exponent for multicolour Ramsey numbers r(s₁,…,sₖ,t) with fixed clique sizes, including r(3,4,t) and r(4,4,t).
+- [The Rödl–Wysocka problem on regular subgraphs](https://littleproposition.github.io/01-manuscripts-in-preparation/regular-subgraphs/) — A proposed proof of Conjecture 6.1 of Chakraborti, Janzer, Methuku and Montgomery on the average degree forcing a nonempty r-regular subgraph.
+- [Induced edge spectra and the Erdős–McKay problem](https://littleproposition.github.io/01-manuscripts-in-preparation/induced-edge-spectrum/) — A proposed extension of the Kwan–Sah–Sauermann–Sawhney interval theorem to graphs whose largest clique and independent set have size at most δn.
+
+## Full text
+
+- [Common independent sets in K_{s₁}-free, …, K_{sₖ}-free graphs (PDF)](https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/common_independent_sets_mixed_cliques.pdf)
+- [The average degree forcing an r-regular subgraph (PDF)](https://littleproposition.github.io/01-manuscripts-in-preparation/regular-subgraphs/Regular_Subgraphs_short.pdf)
+- [Intervals in the induced edge spectrum of a graph (PDF)](https://littleproposition.github.io/01-manuscripts-in-preparation/induced-edge-spectrum/main.pdf)

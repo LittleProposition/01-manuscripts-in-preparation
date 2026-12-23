@@ -15,17 +15,6 @@ For fixed $k\ge 1$ and $s_1,\ldots,s_k\ge 3$, put $S=\sum_i(s_i-2)$. The lower b
 **Problem and background**  
 [He and Wigderson, Multicolor Ramsey numbers via pseudorandom graphs, Appendix B (2020)](https://arxiv.org/abs/1910.06287v3)
 
-## [The Rödl–Wysocka problem on regular subgraphs](https://littleproposition.github.io/01-manuscripts-in-preparation/regular-subgraphs/)
-
-A proposed proof of Conjecture 6.1 of Chakraborti, Janzer, Methuku and Montgomery on the average degree forcing a nonempty r-regular subgraph.
-
-For $1\le r\le (\log n)/2$, average degree at least $Cr^2\log((\log n)/r)$ suffices, where $C$ is absolute.
-
-[Article](https://littleproposition.github.io/01-manuscripts-in-preparation/regular-subgraphs/) · [PDF](https://littleproposition.github.io/01-manuscripts-in-preparation/regular-subgraphs/Regular_Subgraphs_short.pdf) · [TeX](./regular-subgraphs/Regular_Subgraphs_short.tex) · [Notes](./regular-subgraphs/README.md)
-
-**Problem and background**  
-[Chakraborti, Janzer, Methuku and Montgomery, Regular subgraphs at every density, Conjecture 6.1 (arXiv:2411.11785)](https://arxiv.org/abs/2411.11785)
-
 ## [Induced edge spectra and the Erdős–McKay problem](https://littleproposition.github.io/01-manuscripts-in-preparation/induced-edge-spectrum/)
 
 A proposed extension of the Kwan–Sah–Sauermann–Sawhney interval theorem to graphs whose largest clique and independent set have size at most δn.

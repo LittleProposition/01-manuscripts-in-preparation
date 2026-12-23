@@ -1,0 +1,1525 @@
+\documentclass[11pt]{article}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amsmath,amsthm,amssymb,amsfonts,mathtools}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[shortlabels]{enumitem}
+\usepackage[english]{babel}
+\usepackage[babel]{microtype}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage[capitalise]{cleveref}
+
+% ------ Page layout ------
+\renewcommand{\baselinestretch}{1}
+\addtolength{\footskip}{\baselineskip/2}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.5em}
+\titlespacing*{\section}{0pt}{2.5ex plus .5ex minus .2ex}{1.2ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .4ex minus .2ex}{0.8ex plus .2ex}
+
+% ------ Theorem styles ------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+% ------ Commands ------
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\half}{\tfrac12}
+
+\hypersetup{
+  pdftitle={Intervals in the induced edge spectrum of a graph},
+  pdfsubject={Induced edge counts in graphs with sublinear homogeneous sets},
+  pdfkeywords={induced subgraphs, edge counts, Ramsey theory, anticoncentration}
+}
+
+\title{Intervals in the induced edge spectrum of a graph}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite graph $G$, let $q(G)$ be the larger of its clique and independence numbers.
+We give a proposed proof that, for each $0<\eps<1$, a bound $q(G)\le\delta|V(G)|$ with
+$\delta=\delta(\eps)>0$ sufficiently small guarantees every integer from zero to
+$\floor{(1-\eps)e(G)}$ as an induced edge count. A container argument reduces the problem
+to targets that form a fixed positive proportion of the edge set. For these targets we use
+exchanges on homogeneous sets and a local estimate for quadratic polynomials in independent
+vertex choices. The final sparse case uses disjoint induced cliques with isolated vertices,
+whose pair interactions supply unit changes in the original graph.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+All graphs are finite, simple and undirected. Write $e(S)=e(G[S])$ and
+\[
+ \mathcal{E}(G)=\{e(S):S\subseteq V(G)\},\qquad q(G)=\max\{\alpha(G),\omega(G)\}.
+\]
+For disjoint sets $S,T$, let $e_G(S,T)$ count the edges between them, and let
+$d_S(v)=|N_G(v)\cap S|$. The empty set realizes zero.
+Alon, Krivelevich and Sudakov~\cite[Theorem~1.2]{AKS} showed that $q(G)\le n/14$
+guarantees an initial integer interval of length at least $\exp(c\sqrt{\log n})$.
+At the other end of the homogeneity scale, Kwan, Sah, Sauermann and
+Sawhney~\cite[Theorem~1.1]{KSSS} proved that, for fixed $C,\eps>0$, every sufficiently
+large $C$-Ramsey graph realizes every integer up to $(1-\eps)e(G)$. Here $C$-Ramsey
+means that every homogeneous set has order at most $C\log_2 n$, up to the
+immaterial rounding convention.
+
+\begin{theorem}[Near-full interval]\label{thm:main}
+For each $0<\eps<1$ there are $\delta>0$ and $n_0$ such that every graph $G$
+on $n\ge n_0$ vertices with $q(G)\le\delta n$ satisfies
+\begin{equation}\tag{I}\label{eq:I}
+ [0,\floor{(1-\eps)e(G)}]\cap\Z\subseteq \mathcal{E}(G).
+\end{equation}
+\end{theorem}
+
+Equivalently, along every sequence with $n\to\infty$ and $q(G)=o(n)$ the asserted
+inclusion eventually holds for each fixed $\eps$. Indeed, failure of the uniform
+statement gives a counterexample with $\delta=1/j$, $n\ge j$, for each $j$.
+The converse follows by applying a fixed $\delta$ on a tail of the sequence.
+All asymptotic statements below may be restricted to subsequences. An integer
+$y$ may vary with the graph.
+
+\begin{theorem}[Reduction to a band]\label{thm:band}
+Assertion \eqref{eq:I} is equivalent to the following statement. For each fixed
+$a,b>0$ with $a+b<1$, graphs with $q(G)=o(n)$ eventually realize every integer in
+$[ae(G),(1-b)e(G)]$.
+\end{theorem}
+
+One direction follows by taking $\eps=b$. The other is proved in
+Section~\ref{sec:small} by applying a fixed band to smaller induced graphs and using
+induced matchings to handle small targets directly.
+
+We give a second reduction, this time on the structure of the graph. For disjoint
+ordered pairs $(u_i,v_i)$, put
+\[
+ B_{ij}=A_{u_i u_j}-A_{u_i v_j}-A_{v_i u_j}+A_{v_i v_j}\quad(i\ne j),
+\]
+where $A$ is the adjacency matrix. This coefficient measures how the edge
+contribution between the pairs changes when both choices are reversed.
+The following lemma treats the case where few such pairs of choices interact.
+\begin{lemma}[Sparse interactions between prescribed pairs]\label{lem:pairs}
+Fix $a,b,\rho>0$. For all sufficiently large fixed integers $h$ the following
+implication holds along graph sequences. Write $E=e(G)$, $\ell=\log(2+n)$,
+and assume $E\ge n^2/\ell^2$. Let $y\in\Z$ satisfy $aE\le y\le(1-b)E$.
+Suppose there is a set $U$ with $\sum_{u\in U}\deg_G(u)\le\min(a,b)E/5$.
+In $U$ there are at least $\rho n/(8h)$ vertex-disjoint induced copies of
+$K_h\sqcup\overline{K_h}$. Pair the clique vertices of each copy bijectively
+with its isolated vertices. If the number of unordered pairs $ij$ with
+$B_{ij}\ne0$ is $o(n^2/\ell)$, then $y\in \mathcal{E}(G)$ for all sufficiently large $n$.
+\end{lemma}
+Edges between different copies are unrestricted. The conclusion concerns the
+original graph, including its vertices outside $U$.
+
+The proof of Theorem~\ref{thm:main} treats three alternatives. A set with sparse
+edges or sparse nonedges supplies many unit changes after pairing vertices of
+similar external degree. A set with small homogeneous subsets supplies either
+the copies in Lemma~\ref{lem:pairs} or a large family of minors in the matrix of
+actual pair interactions. If neither alternative applies, large homogeneous
+sets permit equal-size exchanges; failure of these exchanges forces blocks
+with nearly identical adjacency rows. Section~\ref{sec:assemble} assembles the
+alternatives. Appendix~\ref{app:pairs} proves Lemma~\ref{lem:pairs}, including
+the choice of the external vertices after the pairs have been pruned.
+
+We use $\ll,\gg,\asymp$ for comparison up to positive constants independent of $n$;
+strict asymptotic separation is written $o(\cdot)$ or explicitly as a ratio tending
+to infinity. Throughout, a colour means either the edges or the nonedges. The
+degree and edge count of a colour will be identified explicitly whenever the
+complement is in use.
+
+\section{From positive proportions to all smaller sizes}\label{sec:small}
+
+Write $q(G)=\max\{\alpha(G),\omega(G)\}$. An integer $y$ is realized in $G$ if
+$e(G[U])=y$ for some $U\subseteq V(G)$. Consider the following positive-proportion
+hypothesis. For every $0<a<b<1$ there are $\tau>0$ and $n_0$ such that
+\begin{equation}\tag{1}\label{eq:band}
+ |G|\ge n_0,\quad q(G)\le\tau|G|
+ \quad\Longrightarrow\quad
+ \text{every integer in }[ae(G),be(G)]\text{ is realized in }G.
+\end{equation}
+The threshold in \eqref{eq:band} is uniform over the indicated interval.
+
+\begin{theorem}
+Assume \eqref{eq:band}. For every $\eps>0$ there is a $\delta>0$ such that every
+graph $G$ with $q(G)\le\delta|G|$ realizes every integer in $[0,(1-\eps)e(G)]$.
+\end{theorem}
+\begin{proof}
+It suffices to treat $0<\eps<1$ and sufficiently large graphs. Suppose that there
+is a sequence of counterexamples of orders $n\to\infty$ with $q(G)=o(n)$,
+and choose one missing integer $y$ in each graph. We have $y>0$. Pass to a
+subsequence on which $y/e(G)$ converges. A positive limit contradicts
+\eqref{eq:band} for a fixed interval containing the limit in its interior.
+Hence $y=o(e(G))$. Since $q(G)\le n/14$ eventually,
+\cite[Theorem~1.2]{AKS} gives an absolute $c>0$ for which we have
+$y\ge\exp(c\sqrt{\log n})$ for all sufficiently large $n$. Put $k=\sqrt{2y}$.
+In particular $k\to\infty$, $k=o(n)$, and $(\log n)^3=o(y)$.
+
+\medskip
+\noindent\textbf{Finding a container or a suitable prefix.}
+Fix $0<\tau\le1/2$ from \eqref{eq:band} for $[a,b]=[1/32,1/8]$.
+Set $t=\floor{\eta k}$, where $\eta>0$ will depend only on $\tau$. Apply the
+fingerprint construction of \cite[Section~2.2, (1) and Propositions~5--6]{BS}
+to each of $G,\overline G$. Every independent set $I$ of size at least $t$ has
+a $t$-element fingerprint $F\subseteq I$ with $I\subseteq C(F)$, where $C(F)$ is
+determined by $F$ and the graph induces maximum degree at most $n/t$ on $C(F)$.
+
+Suppose first that all these containers have size less than $\tau n/4$.
+Let $P_m$ be the first $m$ vertices in a uniform random ordering of $V(G)$.
+For any fixed fingerprint $F$, conditional on $F\subseteq P_m$, the variable
+$|(P_m\setminus F)\cap C(F)|$ is hypergeometric with mean at most $\tau m/4$.
+If $m\ge k/2$ and $2\eta\le\tau/2$, then $|P_m\cap C(F)|>\tau m$ requires this
+variable to exceed $\tau m/2$. Its probability is at most $\exp(-c_\tau m)$ by
+the hypergeometric Chernoff bound. For either colour the sum of
+$\PP(F\subseteq P_m)$ over all fingerprints is at most $\binom mt$. Thus, with
+$h(x)=-x\log x-(1-x)\log(1-x)$,
+\[
+ \PP\bigl(q(G[P_m])>\tau m\text{ for some }m\ge k/2\bigr)
+ \le 2\sum_{m\ge k/2}\exp\bigl((h(2\eta)-c_\tau)m\bigr)=o(1)
+\]
+on choosing $\eta$ sufficiently small. Fix an ordering outside this event.
+Since $y=o(e(G))$, some prefix first reaches $8y$ edges. Write $m$ for its
+size. The preceding prefix has size $u=m-1\ge k/2$ for large $n$, since
+$\binom m2\ge8y=4k^2$. Deleting one endpoint of each edge in $G[P_u]$
+leaves an independent set, so $(1-\tau)u\le e(G[P_u])<8y$.
+Consequently $8y\le e(G[P_m])<8y+16y$. The integer $y$ lies in the prescribed
+band for $G[P_m]$, a contradiction.
+
+We may therefore assume that in some colour there is a container $S$ of size
+$N\ge\tau n/4$. Write $H$ for the graph induced by this colour on $S$.
+For a constant $C=C(\tau,\eta)$ we have
+\begin{equation}\tag{2}\label{eq:container}
+ \Delta(H)\le CN/k,\qquad \alpha(H)\le q(G)=o(N).
+\end{equation}
+
+\medskip
+\noindent\textbf{A container sparse in $G$.}
+Suppose $H=G[S]$. Put $\lambda=y^{-1/5}$ and choose $F\subseteq S$ to minimize
+$\sqrt{e(G[F])}+\lambda|S\setminus F|$. Write $M=e(G[F])$ and
+$D=\Delta(G[F])$. Comparison with $S$, followed by comparison with $F\setminus\{v\}$
+for each $v\in F$, gives
+\[
+ |S\setminus F|\le\lambda^{-1}\sqrt{e(H)}=O(ny^{-1/20})=o(n),
+ \qquad D\le2\lambda\sqrt M.
+\]
+Here $e(H)\le CN^2/(2k)$. Also $M/n\to\infty$, since
+$\alpha(G[F])\ge|F|^2/(2M+|F|)$ and $\alpha(G[F])=o(n)$.
+If $y\ge M/4$, start with $F$ and add the other vertices in any order until
+the number of edges first reaches $8y$. The resulting induced graph $P$
+satisfies $8y\le e(P)\le8y+n\le9y$, as $y/n\to\infty$.
+Moreover $|P|\ge|F|$ and $q(P)=o(|P|)$. Applying \eqref{eq:band} to $P$ realizes $y$.
+
+It remains to treat $y<M/4$. Retain each vertex of $F$ independently with
+probability $p=2\sqrt{y/M}$, obtaining $J$. We have $\E e(J)=4y$
+and $pD\le4y^{3/10}$. By a binomial upper tail bound and a union bound,
+outside an event of probability $O(n^{-4})$ we have
+$\Delta(J)\le8(pD+\log n)$. Since $e(J)\le n^2$, there exists such a $J$
+with at least $2y$ edges. Its maximum degree $d$ satisfies $d^3=o(y)$.
+Greedily choose $d$ edges, deleting the closed neighbourhood of both
+endpoints after each choice. Each step destroys at most $2d(d+1)$ edges, so
+the procedure succeeds and the remaining graph still has at least $y$ edges.
+The selected edges form an induced matching with no edges to the remaining
+graph. A vertex prefix in the latter attains a value in $[y-d,y]$, since its
+edge count increases by at most $d$ at each step. Adding both endpoints of
+the required number of matching edges realizes $y$.
+
+\medskip
+\noindent\textbf{A container sparse in $\overline G$.}
+Now $H=\overline G[S]$, so an edge of $H$ is a missing edge in $G$.
+Suppose first that fewer than $N/10$ vertices have $H$-degree at least $N/(40k)$.
+Remove those vertices. Repeatedly take a shortest cycle in the remaining
+graph and delete the cycle and its neighbours. The cycles are induced and
+pairwise anticomplete in $H$. The forest left at the end has at most
+$2\alpha(H)=o(N)$ vertices. Each chosen vertex accounts for at most
+$1+N/(40k)$ deletions. Thus the total number $h$ of vertices on the chosen
+cycles exceeds $6k$.
+
+Let $j$ be least with $\binom j2\ge y$, and put $b=\binom j2-y\le j-2$.
+We give the short adaptation of the proof of \cite[Lemma~4.2(i)]{AKS}
+needed when the total cycle length is known. For $b=0$ start with the
+empty set. For $b>0$, order the vertices cycle by cycle, in cyclic order
+within each cycle, and take the first $b+1$. If the prefix ends inside
+a cycle, it spans $b$ edges. If it ends at a cycle boundary, discard its last
+vertex and take the two endpoints of an edge from the next cycle. This again
+gives exactly $b$ edges, on at most $b+2\le j$ vertices. If the current set has
+$u$ vertices, its closed neighbourhood in the cycle union has at most $3u$
+vertices. Among the others we can choose $j-u$ independent vertices, since
+the cycle union has maximum degree two and $h\ge3j$ for large $n$.
+The resulting $j$-set realizes $y$ in $G$.
+
+Finally suppose that at least $N/10$ vertices have degree at least $N/(40k)$
+in $H$. Put
+\[
+ \gamma=\frac1{200(C+1)},\qquad a_0=\floor{\gamma k},\qquad
+ f=2a_0,\quad s=3f,\quad L=\ceil{10/\gamma^2}.
+\]
+Choose $a_0$ seed vertices uniformly. Each of the high-degree vertices has,
+with probability bounded below by a positive constant, the two properties
+that it lies outside the seed and has at least $L$ neighbours in it. Indeed,
+condition on its exclusion and mark $\floor{N/(80k)}$ neighbours. The number of
+marked vertices among the seeds converges in distribution to a Poisson
+variable of mean $\gamma/80$. Indeed, its factorial moment of each fixed
+order $r$ tends to $(\gamma/80)^r$ by the hypergeometric formula. The expected
+number of successful vertices is consequently $\Omega(N)>a_0$. Fix a seed set
+for which there are at least $a_0$ such vertices and adjoin any $a_0$ of them.
+The resulting $f$-set $W$ spans at least $a_0L$ edges of $H$.
+
+After deleting the closed neighbourhood of $W$ in $H$, choose $s$ edges
+greedily, deleting both endpoints and their neighbours at each step.
+At most $(f+2s)(\Delta(H)+1)<N/10$ vertices are discarded in total.
+By \eqref{eq:container} an edge is available at every step. Write $O$ for the
+final unused set, and note that the matching, $W$, and $O$ are pairwise
+anticomplete in $H$. For any integer $0\le b\le a_0L$, take a vertex prefix
+$A\subseteq W$ with $r=b-e(H[A])\in[0,f]$. Take both endpoints of $r$
+matching edges and one endpoint of each of $s-|A|-2r$ further matching edges.
+These choices are feasible because $s=3f$. Together with $A$ they give
+exactly $s$ vertices spanning exactly $b$ edges of $H$.
+
+Let $X_i$ be any $i$-vertex prefix of $O$ and put
+$\beta_i=e(G[X_i])+si+\binom s2$. We have
+$\beta_0<y\le\beta_{\ceil{y/s}}$, and $\ceil{y/s}=O_\gamma(k)=o(N)$.
+Up to the first crossing the increments are at most $s+\ceil{y/s}\le a_0L$.
+At that crossing choose the preceding $s$-vertex construction with
+$b=\beta_i-y$. All its vertices are complete to $X_i$ in $G$, so their union
+spans $\beta_i-b=y$ edges of $G$. This excludes the last possible
+counterexample sequence. Decreasing $\delta$ if necessary excludes the
+finitely many smaller orders, since every nonempty graph has $q(G)\ge1$.
+\end{proof}
+
+\section{An integer atom for a quadratic polynomial}\label{sec:atom}
+Let $X_i$ be independent Bernoulli variables with $p_i=\E X_i\in[\eta,1-\eta]$,
+where $0<\eta<1/2$ is fixed. Let
+\[
+ Q(X)=c+l\cdot X+\half X^TAX
+\]
+have integer coefficients in its multilinear expansion; $A$ is symmetric with
+zero diagonal. Put $d=l+Ap$, $v_i=p_i(1-p_i)$, $\mu=\E Q$ and
+$\sigma^2=\Var Q$. Expanding in the orthogonal basis formed by the products of
+$(X_i-p_i)/\sqrt{v_i}$ gives
+\begin{equation}\tag{3}\label{eq:variance}
+ \sigma^2=\sum_i v_i d_i^2+\sum_{i<j}v_iv_jA_{ij}^2.
+\end{equation}
+For the variance-one polynomial let $\tau$ be its maximum influence, that is,
+the largest sum of squares of coefficients involving any one coordinate in
+this basis. Write $\varphi(t)=\E e^{itQ}$.
+
+\begin{lemma}[Transfer from a window to one integer]\label{lem:transfer}
+Suppose that, for a sequence of such polynomials, $\sigma>0$, $0<T\le\pi$,
+$s=\sigma T\to\infty$, and $w=\sigma/s^3\ge1$. If $y\in\Z$,
+$|\mu-y|\le w/4$, and
+\[
+ s^3\tau^{1/16}=o(1),\qquad
+ \int_{T\le|t|\le\pi}|\varphi(t)|\,dt=o(1/\sigma),
+\]
+then $\PP(Q=y)\gg1/\sigma$.
+\end{lemma}
+\begin{proof}
+Replace the standardized coordinates by independent standard Gaussians;
+this preserves the first two moments. The bounded third moments and degree
+two allow \cite[Theorem~2.1]{MOO} to compare the distribution functions
+within $O_\eta(\tau^{1/16})$. For the Gaussian polynomial,
+\cite[Theorem~5.2(2)]{KSSS}, applied at its mean, puts mass $\gg w/\sigma$
+on one side within distance $w/2$. If necessary negate the polynomial so
+that its quadratic matrix has a positive eigenvalue attaining the spectral
+radius. For a purely linear polynomial use the Gaussian density.
+Comparing the two endpoints of the interval shows that
+$\PP(|Q-y|\le w)\gg w/\sigma$. Some integer $j$ in that window therefore has
+mass $\gg1/\sigma$. Fourier inversion gives
+\[
+ |\PP(Q=y)-\PP(Q=j)|
+ \le CwT^2+C\int_{T\le|t|\le\pi}|\varphi(t)|\,dt
+\]
+using $|e^{itj}-e^{ity}|\le w|t|$ on the central arc. Since
+$wT^2=1/(s\sigma)$, the claim follows.
+\end{proof}
+
+Two identities will be used for the frequency estimates. If $X'$ is an
+independent copy, put $M=(X+X')/2$ and $S=\{i:X_i\ne X_i'\}$.
+Conditional on $M$, the differences on $S$ are independent fair signs.
+Polarizing $Q(X)-Q(X')$ therefore gives
+\begin{equation}\tag{4}\label{eq:midpoint}
+ |\varphi(t)|^2=\E\prod_{i\in S}\cos(tY_i),\qquad
+ Y_i=l_i+(AM)_i=d_i+[A(M-p)]_i.
+\end{equation}
+Alternatively, partition the variables into two sets and let $K$ be the
+cross matrix. If $W=X_{\mathrm{blue}}-X'_{\mathrm{blue}}$,
+Cauchy--Schwarz, followed by integration over the red variables, gives
+\begin{equation}\tag{5}\label{eq:cut}
+ |\varphi(t)|^2\le\E\prod_{i\ \mathrm{red}}|1-p_i+p_i e^{it(KW)_i}|.
+\end{equation}
+Indeed, average over the blue variables first, square the modulus inside
+the red expectation, and expand using an independent blue copy.
+Red-only terms cancel and blue-only phases have modulus one.
+The same estimate holds after fixing any other variables, uniformly in
+the induced linear fields.
+
+\begin{lemma}[Sparse interactions]\label{lem:sparse}
+Suppose there are at most $n$ variables, and $|A_{ij}|\le H$ for a fixed
+constant $H\ge1$. Let $m$ count the unordered nonzero entries of $A$,
+$D\ge1$ bound their maximum degree, $V_1$ count the rows with an entry of
+modulus one, and $B\ge\max(1,D,\norm l_\infty)$. If
+\begin{equation}\tag{6}\label{eq:gates}
+ \frac{m}{B^2\log(2+n)}\longrightarrow\infty,\qquad
+ \frac{V_1}{D\log(2+n)}\longrightarrow\infty,
+\end{equation}
+and $\E Q=y\in\Z$, then $\PP(Q=y)\gg1/\sigma$.
+\end{lemma}
+\begin{proof}
+Put $r_i^2=d_i^2+\sum_j A_{ij}^2$, so that $\sum_i r_i^2\asymp\sigma^2$
+and $\max_i r_i=O(B)$. The variable $Y_i$ in \eqref{eq:midpoint}
+has second moment $\asymp r_i^2$ and fourth moment $O(r_i^4)$ by
+expansion in independent bounded centered coordinates.
+Write $g_i(u)=\min(u^2,r_i^2)$, $L=\sum_{i\in S}g_i(Y_i)$.
+Paley--Zygmund gives $\E g_i(Y_i)\gg r_i^2$; moreover $1_{i\in S}$ is
+independent of $Y_i$. Thus $\E L\gg\sigma^2$. Changing the input
+$(X_j,X'_j)$ changes $L$ by at most
+$c_j=r_j^2+2\sum_i|A_{ij}|r_i$. The operator norm of the entrywise absolute
+matrix is at most $HD$, so $\sum_j c_j^2=O(B^2\sigma^2)$.
+The bounded-differences exponential-moment inequality, obtained by applying
+Hoeffding's lemma to the Doob martingale, gives
+$\E e^{-uL}\le\exp(-u\E L+u^2\sum_j c_j^2/8)$.
+For $|t|\le c_0/B$ all $tY_i$ have magnitude at most $\pi/4$.
+Using \eqref{eq:midpoint} with $u=ct^2$, and choosing $c_0$ small,
+we obtain $|\varphi(t)|^2\le\exp(-c_0\sigma^2t^2)$.
+
+For all frequencies let $\rho_{ij}\in[-\pi,\pi]$ represent $tA_{ij}$
+mod $2\pi$ and $s_i=\sum_j\rho_{ij}^2$. Write $Z_i=e^{2itY_i}$.
+For an independent copy $\widetilde Z_i$, the difference of their arguments
+is congruent to a sum
+$V=\sum_j\rho_{ij}(X_j+X'_j-\widetilde X_j-\widetilde X'_j)$.
+Independence gives
+\[
+ \E(1-\cos V)=1-\prod_j|1-p_j+p_je^{i\rho_{ij}}|^4\gg\min(s_i,1).
+\]
+Expansion of $\E V^4$ gives $O(s_i^2)$, whence
+$\E(1-\cos V)^2=O(\min(1,s_i^2))$.
+For $s_i>0$, Paley--Zygmund and the triangle inequality
+$|Z_i-\widetilde Z_i|\le|1-Z_i|+|1-\widetilde Z_i|$ show that
+$|1-Z_i|^2\gg\min(s_i,1)$ with probability bounded below.
+Independence of $1_{i\in S}$ shows the same for
+$W_i=1_{i\in S}(1-\Re Z_i)$.
+
+Each independent input pair occurs in at most $D+1$ of the $W_i$.
+Using $|\cos x|\le\exp(-(1-\cos(2x))/4)$ in \eqref{eq:midpoint}
+and Finner's generalized H\"older inequality~\cite{Finner} yields
+\[
+ |\varphi(t)|^2\le\prod_i
+ \bigl(\E e^{-(D+1)W_i/4}\bigr)^{1/(D+1)}
+ \le\exp\left(-c\sum_i\min\{s_i,1/(D+1)\}\right).
+\]
+For $c_0/B\le|t|\le\pi/(2H)$, each row of degree $d'_i\le D$ contributes
+$\gg d'_i\min(t^2,D^{-2})$. On $\pi/(2H)\le|t|\le\pi$,
+every unit row contributes $\gg_H 1/D$. Thus \eqref{eq:gates}
+gives $O(n^{-3})$ off the first arc.
+Take $s=\log^{1/100}(2+n)$, $T=s/\sigma$. By \eqref{eq:variance},
+$\sigma^2\gg m$, $\tau\ll B^2/\sigma^2$; hence $T=o(1/B)$,
+$\sigma/s^3\ge1$, and $s^3\tau^{1/16}=o(1)$. The central Gaussian
+tail past $T$ integrates to $o(1/\sigma)$.
+Also $\sigma=O(n^{3/2})$ because $B^2=o(m)$ and $m\le n^2$.
+Lemma~\ref{lem:transfer} applies.
+\end{proof}
+
+\begin{lemma}[Choosing the mean on a vertex prefix]\label{lem:mean}
+Consider a chain of fixed vertex selections, each extended by independent
+binary choices. Suppose the quadratic matrix $A$ is the same throughout
+and the fair means cross $y$, with successive differences of absolute
+value at most $n$. If $\norm w_\infty\le1$ and $|w^TAw|>32n$,
+some prefix and probabilities $p_i=1/2+tw_i$, $|t|\le1/4$,
+give mean $y$. Moreover one can achieve
+$|w^TAw|\ge\sum_i\norm{A_{i,\cdot}}_2/(2\sqrt3)$.
+\end{lemma}
+\begin{proof}
+For a fixed prefix the average of the means at $t=\pm1/4$ equals the
+fair mean plus $w^TAw/32$. Choose the adjacent crossing endpoint on
+the appropriate side and use continuity; equality at an endpoint
+needs no change. To construct $w$, let $z$ be a fair sign vector.
+The second and fourth moment inequalities give
+$\E\norm{Az}_1\ge\sum_i\norm{A_{i,\cdot}}_2/\sqrt3$.
+Fix such a $z$ and let $v=\sgn(Az)$ coordinatewise.
+The quadratic forms at $(v+z)/2$, $(v-z)/2$ differ by $\norm{Az}_1$.
+\end{proof}
+
+\section{A sparse colour on a set of vertices}\label{sec:sparse}
+
+\begin{lemma}\label{lem:sparsecolour}
+Let $S\subseteq V(G)$ have order $s$, where $G$ has $n$ vertices.
+Let $H$ be either $G[S]$ or its complement, $M_0=e(H)$,
+$Q=q(G[S])$, and $\ell=\log(2+n)$. Suppose along a sequence that
+\[
+ M_0\ell=o(s^4/n^2),\qquad Qn^2=o(s^3).
+\]
+Then, for sufficiently large $n$, every integer
+$e_G(S)/4\le y\le e_G(V(G)\setminus S)$ belongs to $\mathcal{E}(G)$.
+\end{lemma}
+\begin{proof}
+Set $x=\sqrt n(M_0\ell)^{1/4}/s=o(1)$ and
+$h=\min(\ell,x^{-1/2})\to\infty$. The independence-number
+bound excludes $M_0=0$ for large $n$. Minimize
+\[
+ e_H(F)^{1/4}+\frac{|S\setminus F|}{4h\sqrt n\,\ell^{1/4}}
+ \qquad(F\subseteq S).
+\]
+Comparison with $S$ gives $|S\setminus F|\le4hxs=o(s)$.
+Write $M=e_H(F)$ and $D=\Delta(H[F])$. Since $\alpha(H[F])\le Q$,
+the Caro--Wei inequality gives $2M\ge|F|^2/Q-|F|$, so $M/n\to\infty$.
+Comparison with $F\setminus\{v\}$, using the tangent to $t^{1/4}$ at $M$,
+gives
+\[
+ D\le\frac{M^{3/4}}{h\sqrt n\,\ell^{1/4}}.
+\]
+Fix an exterior set $X\subseteq V(G)\setminus F$ for which
+\[
+ |f(X)-y|\le n,\qquad f(X)=e_G(X)+e_G(X,F)/2+e_G(F)/4.
+\]
+Such an $X$ exists along any increasing vertex prefix: the empty and full
+exterior means bracket $y$ by $F\subseteq S$, and each step adds at most $n$.
+Set aside the $\floor{|F|/4}$ vertices of smallest $H[F]$-degree
+as ordinary vertices. They have total degree at most $M/2$. Bin the
+others by their original degrees into $X$ in intervals of width
+$B=\floor{\sqrt{M/\ell}/h}$. Here $B\to\infty$. In bins smaller than
+$C(D+1)+2$ set all vertices aside, and in each remaining odd bin set one
+vertex aside. Here $C$ is a sufficiently large absolute constant.
+These additional losses involve $O(Dn/B)=O(xs)=o(s)$ vertices
+and $O(D^2n/B)=O(M/h)=o(M)$ incident edges.
+The retained set $T$ has $\Theta(s)$ vertices and $M_T=e_H(T)\ge M/3$.
+
+Take independent uniform perfect matchings in the retained bins.
+An edge $uv$ of $H[T]$ is clean if its endpoints are in distinct pairs
+and it is the only $H$-edge between those pairs. Its failure probability
+is at most $\eta=1/100$. For the first mate forbid $v$ and its neighbours,
+and for the second forbid neighbours of $u$ and its mate.
+Each exposure has $O(D+1)$ forbidden choices and at least $C(D+1)-3$
+available labels. For each vertex of positive degree, the probability that
+more than half its incident edges fail is at most $2\eta$. The expected
+sum of the fraction of failed edges and the fraction of such bad vertices
+in $T$ is at most $3\eta$. Fix a matching with sum at most $3\eta$,
+and write $T'$ for its good vertices.
+
+Choose one endpoint from each retained pair by an independent bit.
+All other vertices in $F$ form the ordinary set $O$. With $X$ fixed and
+any $J\subseteq O$ selected, the original edge count is an integer
+quadratic polynomial in the bits. Each mixed coefficient is an alternating
+sum of four entries of the adjacency matrix. In the complement case the
+complete-graph contribution on $F$ depends only on the fixed cardinality,
+so the mixed coefficients are the negatives of the corresponding defect
+coefficients. Thus their magnitudes are at most two, each row meets at most
+$2D$ others, and its uncentered linear coefficient has magnitude at most
+$B+2D$. For the last assertion the contribution from $X$ is a difference
+within one bin, and from $J$ and all baseline mates it is a difference of
+two defect degrees. Each clean edge supplies a distinct unit mixed
+coefficient. There are $\gg M$ such coefficients and $\gg M/(D+1)$ rows
+containing a unit. We have $D/B=O(xs/n)=o(1)$ and $M/(B^2\ell)\ge h^2$,
+so both hypotheses of Lemma~\ref{lem:sparse} hold uniformly over $J$
+and the allowed biases.
+
+If $A$ is the symmetric mixed matrix, each pair contributes to
+$\sum_i\norm{A_i}_2$ at least a constant times the sum of the square roots
+of its two endpoints' clean degrees. Consequently
+\[
+ \sum_i\norm{A_i}_2\gg\sum_{v\in T'}\sqrt{d_{H[T']}(v)}
+ \ge |T'|\bigl(\sqrt{|T'|/Q}-1\bigr).
+\]
+Indeed, Caro--Wei gives
+$\sum_{v\in T'}(1+d_{H[T']}(v))^{-1}\le Q$;
+apply Jensen's inequality to $z^{-1/2}$ at these reciprocals.
+The final lower bound divided by $n$ tends to infinity.
+
+It remains to locate $y$ on an ordinary vertex prefix. Write $Y$ for the
+fair selection of one endpoint from each pair and
+$\mu(J)=\E e_G(X\cup J\cup Y)$.
+If $J$ itself is independently fair on $O$, its average $\bar\mu$
+equals $f(X)$ minus one quarter of the number of original edges joining
+mates. Edges internal to $O$ alone give
+\[
+ \mu(\varnothing)\le\bar\mu-e_G(O)/4,\qquad
+ \mu(O)\ge\bar\mu+3e_G(O)/4.
+\]
+All incident original edges contribute in the same direction.
+Since $|O|\gg s$ and $\alpha(G[O])\le Q$, we have $e_G(O)/n\to\infty$.
+The endpoints therefore bracket $y$, and each prefix step changes the fair
+mean by at most $n$. Lemma~\ref{lem:mean} supplies a prefix and independent
+biases at which the mean equals $y$. Lemma~\ref{lem:sparse} gives positive
+probability for this integer, and the polynomial counts edges of an actual
+induced subgraph.
+\end{proof}
+
+\begin{lemma}\label{lem:external}
+Fix $a,b>0$. Suppose $E=e(G)\ge n^2/\log^2(2+n)$,
+$aE\le y\le(1-b)E$, and $\sum_{v\in U}d_G(v)\le\min(a,b)E/5$.
+Let $Y_0\subseteq U$ have any reference law independent of the exterior
+choice. There is a fixed exterior $X_0$ at which the mean of
+$e_G(X_0\cup Y_0)$ is in $[y+10n,y+11n]$.
+If $Y\subseteq U$ is any replacement law fixed after choosing $X_0$
+whose mean edge count at $X_0$ differs by at most $3n$ from the reference
+mean, there is a decreasing chain starting at $X_0$, of length
+$O_a(\log^2 n)$, on which the replacement means cross $y$ in steps of
+at most $n$. During this chain the external degree of each free label
+changes by at most its length.
+\end{lemma}
+\begin{proof}
+Delete vertices of $V(G)\setminus U$ successively, always choosing a
+vertex of maximum current internal degree in the exterior.
+The reference mean on the full exterior exceeds $y+11n$, while on
+the empty exterior it is less than $y$, for large $n$.
+Its steps have size at most $n$, so take the last exterior with
+reference mean at least $y+10n$. This is $X_0$, and
+$e_G(X_0)\ge aE/2$ since all edges touching $U$ number at most $aE/5$.
+The replacement mean now lies in $[y+7n,y+14n]$.
+Take $z=\ceil{50n^2/(aE)}=O_a(\log^2 n)$ further deletions.
+During these deletions there are at least $aE/3$ internal exterior edges,
+as $zn=o(E)$; in particular the exterior cannot run out of labels.
+Each deleted vertex has internal degree at least $2aE/(3n)$.
+These edges are present in every realization, so the mean drops by more
+than $14n$. Each exterior deletion changes a free label's degree by
+at most one. An exchange with at most two labels on each side has
+external field drift at most $2z$.
+\end{proof}
+
+For later use we record the cost of changing the reference law.
+Coupling two fair binary coordinates so that they take opposite values
+changes their mixed second moment by $-1/4$. If disjoint pairs are
+coupled independently, the total change in mean is the sum of
+$-B_{ij}/4$ over the paired coordinates.
+For single labels this costs at most $n/8$ in absolute value.
+For exchanges with mixed coefficients at most two in magnitude it costs
+at most $n/4$. To fix the remaining fair coordinates, walk on their cube
+from a minimum to a maximum of the conditional mean. These extrema
+bracket its average. If changing one choice replaces at most two
+vertices, each step changes the conditional mean by at most $2n$.
+One assignment therefore fixes the remaining choices within $2n$ of
+their average. Together these changes fit the $3n$ allowance.
+
+\section{Large spectral tails for vertex pairs}\label{sec:spectral}
+
+Write $s_j(F)$ for the singular values of a matrix in decreasing order,
+and $e_r(H)$ for the $r$th elementary symmetric polynomial of the
+eigenvalues of a positive semidefinite matrix $H$. Distances on
+$\R/\Z$ are denoted by $\norm{\cdot}_{\R/\Z}$.
+All constants in this section are fixed before $n$ tends to infinity.
+
+\begin{lemma}\label{lem:spectral}
+Fix $0<\kappa<1$, $0<g<\kappa/100$, $0<\lambda\le g/100$
+and $r=\ceil{8/\lambda}$. Suppose that the external chain of
+Lemma~\ref{lem:external} is available for the free set $U$ and integer
+target $y$, starting at $X_0$ with independent fair retention in $U$.
+Let $V\subseteq U$ be a union of disjoint blocks of size
+$b=8\floor{n^{1-2g}/8}$, with $|V|\asymp n$ and
+$|U\setminus V|=O(n^{1-g})$. In each block suppose that the numbers
+$d_x=\deg_{X_0}(x)+\deg_U(x)/2$ differ by at most $O(n^{1-g})$.
+Suppose one block $C$ has $q(G[C])\le b^{1-\kappa}$.
+With $P$ the orthogonal projection subtracting the mean on each block
+and $A_V$ the adjacency matrix on $V$, assume
+\[
+ \sum_{j\ge r}s_j(PA_VP)^2\ge cn^2/\ell,\qquad
+ \ell=\log(2+n),\quad c>0.
+\]
+Then $y\in \mathcal{E}(G)$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+\noindent\textbf{A cut with large minors.}
+Zeroing the rows and columns of $C$ changes $PA_VP$ by $O(\sqrt{bn})$
+in Frobenius norm, since its entries have modulus at most four.
+Its remaining submatrix $F$ is the block-centered adjacency on
+$V\setminus C$. The distance to matrices of rank less than $r$ is
+$(\sum_{j\ge r}s_j^2)^{1/2}$ and is 1-Lipschitz. As
+$\sqrt{bn}=o(n/\sqrt\ell)$, the same lower bound, with a smaller $c$,
+holds for $F$.
+
+Let $m=|V\setminus C|$ and $A$ be its adjacency matrix.
+Form the matrix $D$ of the $N=m(b-1)/2$ differences $e_x-e_z$
+within its blocks, one arbitrary orientation per unordered pair.
+Then $D^TD=bP$ on this set. Draw $2r$ rows independently with
+replacement, writing $D_1,D_2$ for the two consecutive lists of
+length $r$. Cauchy--Binet gives
+\[
+ \E Z=(r!)^2(b/N)^{2r}e_r(FF^T)\gg_r\ell^{-r},
+ \qquad Z=\det(D_1AD_2^T)^2.
+\]
+Indeed $D/\sqrt b$ is an isometry on the image of $P$, and
+$r!e_r(FF^T)\ge(\sum_{j\ge r}s_j(F)^2)^r$ by summing over
+successively distinct indices. Constants may also depend on $c$.
+Hadamard's inequality gives $Z\le4^rr^r$. Discarding samples in which
+two rows come from one block costs $O_r(b/m)=o(\ell^{-r})$ in expectation.
+
+Independently match each block uniformly and colour each matched pair
+red or blue by a fair coin. Draw $2r$ of the $m/2$ matched pairs with
+replacement and form $Z'$ by the same rule. On distinct block indices
+the joint law is exactly that of the static sample, since the chosen
+edge is uniform in each block. The first $r$ colours are red and the last
+$r$ blue with probability $2^{-2r}$ there. On the other hand, conditional
+on the matching and colours, the expectation of $Z'$ times the indicator
+of this colour event is $(r!)^2e_r(KK^T)/(m/2)^{2r}$, where $K$ is the
+red-by-blue interaction matrix. Repetitions on one side give zero
+determinant. Fix a configuration with
+\begin{equation}\tag{7}\label{eq:minor}
+ e_r(KK^T)\gg_r(n^2/\ell)^r.
+\end{equation}
+Its entries are the alternating sums of four actual adjacency values
+and have modulus at most two.
+
+\medskip
+\noindent\textbf{A second cut inside $C$.}
+Write $Q_0=q(G[C])$, $\alpha=\kappa/100$,
+$k=\floor{\alpha\log_2 b}$ and $L=\floor{b^{\kappa/2}}$.
+We construct $J=\floor{b/(16k)}$ groups of $k$ disjoint red pairs,
+all physically distinct. Each red row in a group will have $L$ blue
+pair columns with coefficient $\pm1$ on which all its earlier rows vanish.
+
+Partition $C$ uniformly into $R,B_1,B_2$ of sizes $b/2,b/4,b/4$ and take a
+uniform bijection $B_1\to B_2$ for the blue matching. For every ordered list
+of at most $k$ row pairs in $C$, consider the columns in $C$ on which all
+pairs before the last agree. Split them into $Z,O$ according as the
+last pair agrees or differs. Whenever $|Z|\ge b^{1-3\alpha}$ and
+$|O|\ge b^{\kappa-3\alpha}$, require at least $L$ matching edges from
+$Z\cap B_1$ to $O\cap B_2$. For fixed $Z,O$ both intersections retain
+at least one eighth of their set except with probability
+$O(\exp(-c\min(|Z|,|O|)))$. Conditional on this, the crossing count is
+hypergeometric of mean $\gg |Z||O|/b\gg L$. Its lower tail is exponentially
+small in this mean by the sampling-without-replacement Chernoff bound
+\cite[Theorem~4]{Hoeffding}. A union bound over $b^{O(k)}$ lists fixes a
+partition and bijection satisfying all the requirements.
+
+At the beginning of each group let $D_0$ consist of the unused red vertices,
+at least $3b/8$ of them. In the current $D_0$ of size $s$, consider adjacency
+rows restricted to $D_0$. A Hamming ball of radius $d$ about any binary
+string contains at most $2Q_0(d+1)$ rows. Indeed, split its row labels by
+the bit of the center at that label. On the zero class the graph has
+maximum degree at most $d$, and on the one class its complement does,
+so greedy colouring proves the bound. Two independent uniform rows have
+expected distance at most $s/2$, by summing $2p(1-p)$ over columns.
+Hence a pair has distance greater than $\floor{s/(100Q_0)}$ and at most
+$3s/4$ whenever $s/Q_0$ is sufficiently large. Take it and restrict $D_0$
+to the columns of agreement, removing the two used labels.
+Iterate within this group. The successive sizes satisfy $s'\ge s/4-2$,
+so $s\gg b/4^k$ and $s/Q_0\to\infty$ throughout. The full sets $Z,O$
+for each resulting list meet the preceding size thresholds.
+Each indicated blue matching edge therefore gives the required
+coefficient $\pm1$. Rows in distinct groups may use the same blue columns.
+Pair the remaining red vertices arbitrarily to complete a perfect
+matching of $C$.
+
+\medskip
+\noindent\textbf{One product law.}
+Select one endpoint of every pair. With all pair choices fair, the mean
+changes from independent fair retention in $U$ by at most $n/8$,
+as only edges joining mates lose their contribution $1/4$.
+The remaining $O(n^{1-g})$ single vertices can be fixed with at most $n$
+further error: the minimum and maximum conditional means bracket their
+average, and on a path of single flips the steps are at most $n$.
+The fair slope of a pair $(x,z)$ before fixing single vertices is
+$d_x-d_z$, by substituting $h_z=-h_x$ in the polynomial centered at $1/2$.
+Fixing the singles adds $O(|U\setminus V|)$ and the $O(\ell^2)$ steps
+of Lemma~\ref{lem:external} add $O(\ell^2)$ to any slope.
+The chain thus crosses $y$ with steps at most $n$ and all fair slopes
+$O(n^{1-g})$.
+
+Write $B$ for the zero-diagonal symmetric mixed coefficient matrix of all
+actual pair bits. Its entries have modulus at most two.
+By \eqref{eq:minor}, $\norm K_F^2\gg n^2/\ell$, and hence
+$\sum_i\norm{B_i}_2\ge\norm K_F^2/(2\sqrt n)\gg n^{3/2}/\ell$.
+Use the polarization in Lemma~\ref{lem:mean} and scale its direction by
+$n^{-g}$. The resulting $w$ has $|w^TBw|\gg n^{3/2-2g}/\ell>32n$
+and $\norm{Bw}_\infty\le2n^{1-g}$. The lemma fixes a single exterior
+configuration and independent pair probabilities
+$p_i=1/2+tw_i$, $|t|\le1/4$, for which the edge count $X$ has mean $y$.
+Its centered slopes $a_i$ satisfy $|a_i|=O(n^{1-g})$.
+Write $\sigma^2=\Var X$ and $\tau$ for the maximum normalized influence
+of its multilinear expansion in standardized bits.
+Orthogonality, $p_i\in[1/4,3/4]$ and \eqref{eq:minor} give
+\[
+ n^2/\ell\ll\sigma^2\ll n^{3-2g},\qquad
+ \tau\ll(n^{2-2g}+n)/\sigma^2\ll n^{-2g}\ell.
+\]
+The centered quadratic terms together have variance $O(n^2)$.
+
+\medskip
+\noindent\textbf{Near a rational frequency.}
+Let $\varphi(t)=\E e^{itX}$ and put
+\[
+ T=n^{2\lambda}/\sigma,\qquad H=n^{-1+\lambda},\qquad
+ R_0=n^{-1/2-\kappa/50}.
+\]
+Both $T,H$ are $o(R_0)$. Consider $t=2\pi a/D+v$ with fixed reduced
+denominator $D$. If $T<H$, then $\sigma>n^{1+\lambda}$, so
+$\sum_i a_i^2\asymp\sigma^2$. In the midpoint identity \eqref{eq:midpoint}
+let $M$ be the half-sum of two independent copies of the bit vector,
+$S$ their differing coordinates, and $A_i=a_i+(B(M-p))_i$.
+Each $A_i$ is a half-integer because the original uncentered coefficients
+are integers. By Hoeffding, with failure probability $n^{-\omega(1)}$
+we have $\norm{A-a}_\infty\ll\sqrt n\,\ell$ and
+$\norm{A-a}_2\ll n\ell=o(\sigma)$.
+The indicators of $S$ are independent with means at least $3/8$.
+A weighted Chernoff bound with weights $a_i^2/O(n^{2-2g})\le1$ gives
+$\sum_{i\in S}a_i^2\gg\sigma^2$ except with probability
+$\exp(-\Omega(\sigma^2/n^{2-2g}))$.
+On the intersection, $\sum_{i\in S}A_i^2\gg\sigma^2$
+and $H\max_i|A_i|=o(1)$. For $|v|\le H$,
+\[
+ \dist(tA_i,\pi\Z)\ge\dist(vA_i,(\pi/D)\Z)=|vA_i|.
+\]
+The midpoint cosine product now gives $|\varphi(t)|=n^{-\omega(1)}$
+on $T\le|v|\le H$. When $T\ge H$ this step is unnecessary.
+
+For $H\le|v|\le R_0$, condition on all bits outside the cut in
+\eqref{eq:minor}. Cauchy--Schwarz and an independent copy of the
+blue bits give the following bound, uniform in the conditioned values:
+\begin{equation}\tag{8}\label{eq:freq}
+ |\varphi(t)|^2\le\E_W\prod_i|1-p_i+p_ie^{it(KW)_i}|,
+\end{equation}
+where $W$ is the difference of the two blue vectors. Indeed the red-only
+phase cancels upon duplicating the blue expectation, and the blue-only
+phase has modulus one. For $|v|\le R_0$, Hoeffding gives
+$\max_i|Dv(KW)_i|\le1$ except with probability $n^{-\omega(1)}$.
+Since $KW$ is integral, the product is then at most
+$\exp(-c_Dv^2\norm{KW}_2^2)$. For a standard Gaussian vector $Z$,
+the expectation of this last kernel equals
+\[
+ \E_Z\prod_j
+ \bigl|1-p_j+p_j\exp(i\sqrt{2c_D}v(K^TZ)_j)\bigr|^2.
+\]
+Each column of $K$ has norm $O(\sqrt n)$, so all phases have modulus
+at most one except with probability $n^{-\omega(1)}$.
+Gaussian integration and the $r$th term of the determinant expansion give
+\[
+ |\varphi(t)|\le\det(I+c'_Dv^2KK^T)^{-1/4}+n^{-\omega(1)}
+ \ll_r\left(\frac{\sqrt\ell}{n|v|}\right)^{r/2}
+ +n^{-\omega(1)}=O(n^{-3}).
+\]
+Here and below a uniform conditional bound also bounds the original
+characteristic function by the triangle inequality.
+
+\medskip
+\noindent\textbf{The outer frequencies.}
+Apply \eqref{eq:freq} inside $C$, conditioning on exterior bits and using
+the cut of its red and blue pairs. Write $u=t/(2\pi)$ and abbreviate
+$\norm z=\norm z_{\R/\Z}$. Each selected red row gives a factor bounded by
+$R_i=\exp(-c\norm{uH_i}^2)$, with $H_i$ the integral row applied to $W$.
+For the $J$ products $V_j$ of the $k$ row factors in each group,
+$\prod_jV_j\le J^{-1}\sum_jV_j^J$. Integrate a given group in reverse
+row order. Conditional on all except its $L$ witness coordinates,
+$H_i=z+\sum_{h=1}^L\pm W_h$, and earlier row factors are measurable.
+Thus a uniform bound $f$ for the conditional expectation of $R_i^J$
+yields $|\varphi(t)|\le f^{k/2}$.
+
+For integers $m_0\ge2$, $h\ge1$, put
+$F_{m_0}(x)=|m_0^{-1}\sum_{j=0}^{m_0-1}e^{2\pi ijx}|^2$.
+Since $1-F_{m_0}(hx)\ll m_0^2h^2\norm x^2$, we have
+$e^{-cJ\norm x^2}\le F_{m_0}(hx)+O(m_0^2h^2/J)$.
+The Fourier coefficients are nonnegative, sum to one and have constant
+term $1/m_0$. Also $|\E e^{2\pi isW_h}|\le e^{-c\norm s^2}$,
+uniformly in the allowed biases. Therefore one may take
+\[
+ f=1/m_0+\exp\left(-cL\min_{1\le j<m_0}\norm{jhu}^2\right)
+ +O(m_0^2h^2/J).
+\]
+Fix $m_0$ and $K_0$ sufficiently large.
+Let $d$ be the distance of $u$ to the rationals of denominator at most
+$m_0$ on the circle. For $d\ge R_0/(2\pi)$ take $h=1$
+if every $\norm{ju}$, $1\le j<m_0$, is at least $K_0/\sqrt L$.
+Otherwise choose $D<m_0$ with $0<z=\norm{Du}<K_0/\sqrt L$ and set
+$h=D\ceil{K_0/(z\sqrt L)}$.
+Here $z\ge Dd$, $h\le m_0+K_0/(d\sqrt L)$, and the first $m_0-1$ multiples
+of $hu$ have distances between $K_0/\sqrt L$ and $2m_0K_0/\sqrt L$
+for all large $n$. As $(1-2g)(1+\kappa/2)>1+2\kappa/50$, we have
+$JLR_0^2\to\infty$ by a power of $n$. Thus $f$ can be made any prescribed
+small constant, giving $|\varphi(t)|\le b^{-10}$.
+Within $R_0$ of any nonzero center $2\pi a/D$ in this fixed list,
+$\norm u$ is bounded below. Taking $m_0=2$, $h=1$ in the kernel bound
+gives $f\le3/4$, whence $|\varphi(t)|\le b^{-\nu}$ for
+$\nu=\alpha/10$ and all large $n$.
+
+At the nonzero centers the innermost intervals $|v|\le T$ thus contribute
+$O(Tb^{-\nu})=o(1/\sigma)$, since $2\lambda<(1-2g)\nu$.
+The preceding bounds cover the rest of $T\le|t|\le\pi$ with total integral
+$o(1/\sigma)$. Finally $\sigma T=n^{2\lambda}$,
+$\sigma/(\sigma T)^3\to\infty$, and $(\sigma T)^3\tau^{1/16}=o(1)$
+by $\lambda\le g/100$. Lemma~\ref{lem:transfer} now yields
+$\PP(X=y)>0$ for the chosen product law. Every outcome selects actual
+vertices of $G$.
+\end{proof}
+
+\section{Switches on a homogeneous set}\label{sec:switches}
+Write $N(v)$ for the open neighbourhood of $v$.
+All neighbourhood distances in the conclusion below are measured in
+the original graph.
+
+\begin{lemma}\label{lem:switch}
+Fix $a,b>0$ with $a+b<1$. Let $G$ be a sufficiently large $n$-vertex
+graph with $E=e(G)\ge n^2/\log^2(2+n)$, and let $y\in[aE,(1-b)E]$
+be an integer. Suppose that at least $n/2$ vertices have degree at least
+$n^{.999}$, and every set of at least $n/4$ vertices contains a clique or
+an independent set of size $s=\floor{n^{.99}}$. Then either $y$ is an
+induced edge count of $G$, or there are disjoint homogeneous sets of size
+$\floor{n^{.66}}$ covering at least $n/4$ vertices, each satisfying
+\[
+ |N(v)\triangle N(w)|\le2n^{.12}+2\qquad\text{for all }v,w\text{ in the set}.
+\]
+\end{lemma}
+\begin{proof}
+Take a homogeneous set $S$ of $s$ unused high-degree vertices.
+We show how to attain $y$ or extract one set of the asserted kind
+from $S$. Throughout this step all vertices outside $S$, including
+those in sets previously extracted, remain available as columns
+of the adjacency matrix.
+
+\medskip
+\noindent\textbf{Three switches for residues.}
+Start with all rows of $S$. Find two current rows differing on six
+unused columns outside $S$. Reserve the row pair and these six columns,
+discard its two rows, and retain a largest class of current rows with
+the same restriction to the six columns. Repeat three times.
+If a step fails, the current class has $\Omega(s)$ rows. Two such rows
+differ on at most five unreserved external columns, on none of the
+reserved columns, and on at most two columns in $S$.
+This gives the required set at once.
+Otherwise write $P_1,P_2,P_3$ for the three pairs in order,
+$W_i$ for their sets of columns, and $C$ for the remaining common class
+of $\Omega(s)$ rows.
+
+Let $B=V(G)\setminus(S\cup W_1\cup W_2\cup W_3)$ and $J=e(S,B)$.
+Then $J\gg n^{1.989}$, since each row of $S$ has at least
+$n^{.999}-s-18$ neighbours in $B$. Also $e(B)=(1-o(1))E$ and $J=o(E)$.
+Thus the equation
+\[
+ p^2e(B)+pJ/2=y
+\]
+has a solution $p$ bounded away from 0 and 1 in terms of $a,b$.
+We will use one independent $p$-sample $X$ of $B$.
+
+\medskip
+\noindent\textbf{Finding switches.}
+Put $R=7$, $m=\floor{n^{.98}}$ and $\ell=\floor{n^{.10}}$.
+A switch consists of two disjoint equal-sized subsets of the current
+rows of $C$, each of size at most $R$.
+Let $u\in\Z^B$ be the difference of their adjacency row sums.
+Call it admissible if
+\[
+ \left|p\sum_j u_j\right|\le n^{.03},\qquad |\{j:u_j\ne0\}|\ge\ell.
+\]
+Its random increment $Z_u=\sum_{j\in X}u_j$ has standard deviation
+$\sigma_u=\sqrt{p(1-p)}\norm u_2$, between $cn^{.05}$ and
+$C_0\sqrt n$, for constants depending only on the fixed parameters.
+
+Choose an admissible $u$, excluding all previously chosen endpoints.
+Exclude its endpoints also, and partition the remaining rows $r$ by
+their values of $\langle r,u\rangle$ in intervals of length
+$\norm u_2^2/(64R^2)$. There are $O_R(1)$ intervals since
+$|\langle r,u\rangle|\le\norm u_1\le\norm u_2^2$.
+Seek an admissible $v$ inside a largest class.
+Equal side sizes give $|\langle v,u\rangle|\le\norm u_2^2/(64R)$,
+while $|\langle v,u\rangle|\le R\norm v_2^2$.
+Hence the absolute cosine between $u$ and $v$ is at most $1/8$.
+Repeat, excluding only the actual endpoints in subsequent rounds.
+Until $m$ pairs have been found, at most $4Rm=o(s)$ endpoints are lost.
+A failure therefore yields a set $C'\subseteq C$ of $\Omega(s)$ rows
+with no admissible switch.
+
+\medskip
+\noindent\textbf{What a failure yields.}
+Put $w=\ceil{n^{.02}}$ and assign row $r\in C'$ the integer
+$i(r)=\floor{d_B(r)/w}$. Rows in one bucket differ on fewer than
+$\ell$ columns of $B$, since otherwise they give an admissible
+one-for-one switch. Discard buckets of size below $20R$, losing
+$O_R(n^{.98})=o(s)$ rows. Take a maximal set $I$ of remaining rows at
+pairwise distance at least $n^{.12}$ on $B$. The map on ordered triples
+in $I^3$ given by
+\[
+ (x_0,x_1,x_2)\longmapsto i(x_0)+2i(x_1)+4i(x_2)
+\]
+is injective. Indeed, in a collision cancel identical initial entries
+and divide by their power of two. Use the first distinct representatives
+themselves as opposite sides of a switch. Realize each later even
+multiplicity using that many fresh vertices of its bucket on its
+prescribed side. Each side has at most seven vertices, and all can be
+chosen distinct, even when buckets repeat. Pair off the later vertices
+within each bucket and side. Outside fewer than $2R\ell$ exceptional
+columns, every such pair contributes an even integer.
+The two first rows differ on at least $n^{.12}$ columns, leaving at least
+$\ell$ nonzero entries in the switch. The bucket identity and equality
+of side sizes give a degree-sum difference at most $2Rw<n^{.03}$.
+This contradicts the choice of $C'$.
+
+The code has $O_R(n^{.98})$ possible values. By maximality of $I$, some
+ball of radius $n^{.12}$ contains $\Omega(n^{.99-.98/3})$ of the
+remaining rows. Restrict it to $\floor{n^{.66}}$ rows.
+They agree on all $W_i$, and any two differ on at most two positions
+of $S$, which proves the desired full neighbourhood bound.
+
+\medskip
+\noindent\textbf{Two increments on the same sample.}
+Suppose now that all $m$ pairs were found. For any unit vector $z$ and
+any pair with normalized directions $u',v'$,
+\[
+ |\langle z,u'\rangle|^2+|\langle z,v'\rangle|^2
+ \le1+|\langle u',v'\rangle|\le9/8.
+\]
+Thus at least $2m^2$ ordered pairs from our list of $2m$ switches
+have absolute correlation at most $3/4$.
+Partition these ordered pairs into $O(\log^2 n)$ classes by the dyadic
+ranges of the two standard deviations. Fix ranges $[s_1,2s_1)$ and
+$[s_2,2s_2)$ containing $\gg m^2/\log^2 n$ such pairs.
+Set $L=\floor{\min(s_2,n^{1/3})}$. For each pair $(u,v)$ in the
+chosen class we claim that
+\begin{equation}\tag{9}\label{eq:switchprob}
+ \PP(1\le Z_u\le R,\ \ceil{L/2}\le Z_v\le L)\gg\frac L{s_1s_2}.
+\end{equation}
+To see this, group the columns of $(u,v)$ by their integer vectors
+$h\in[-R,R]^2$. Each type contributes $h$ times an independent binomial
+count. Let $\Sigma$ denote the covariance matrix of the sum.
+Its determinant is comparable to $s_1^2s_2^2$.
+By Cauchy--Binet, two types $h,k$ contribute a covariance matrix $\Gamma$
+with $\det\Gamma\gg_R\det\Sigma$, as there are only $O_R(1)$ types.
+Since $\Gamma\preceq\Sigma$, this gives $\Gamma\succeq c_R\Sigma$.
+Both binomial variances tend to infinity, by the lower bound on the least
+eigenvalue of $\Sigma$ and the bounded lengths of $h,k$.
+With probability at least $1/2$, the other types' centered sum $D$
+satisfies $D^T\Gamma^{-1}D=O_R(1)$, by its expected value.
+Fix the other counts on this event. Every point of the requested
+rectangle is within bounded $\Gamma^{-1}$-distance of the conditional
+mean: the unconditioned means have magnitude at most $n^{.03}$, the
+marginal scales are $s_1,s_2$, and the correlation is bounded away
+from 1 in absolute value.
+
+The conditional lattice is an integer translate of $\Z h+\Z k$.
+Its first-coordinate step is $d_0=\gcd(|h_1|,|k_1|)\in[1,R]$.
+Thus one accessible vertical line meets the first interval, and its
+lattice spacing in the second coordinate is $|\det(h,k)|/d_0\le2R^2$.
+It contributes $\gg_R L$ points to the rectangle. At each such point
+both prescribed binomial counts are within a constant number of their
+standard deviations of their means, by the $\Gamma^{-1}$-bound.
+Stirling's formula gives conditional mass $\gg_R1/(s_1s_2)$ for the
+pair of counts. This proves \eqref{eq:switchprob}. The same binomial
+argument in one dimension bounds every single atom of $Z_u$ by
+$O_R(1/\sigma_u)$: condition on every type except the one contributing
+most variance.
+
+Let $H$ count first-range switches with increment in $[1,R]$, and let
+$K$ count second-range switches with increment in $[\ceil{L/2},L]$.
+On the same sample $X$ we have
+\[
+ \E H\ll m/s_1,\qquad \E K\ll mL/s_2,\qquad
+ \E(HK)\gg m^2L/(s_1s_2\log^2 n).
+\]
+The contributions to the last expectation from
+$H<cm/(s_1\log^2 n)$ or $K<cmL/(s_2\log^2 n)$ are together smaller
+than half its lower bound for sufficiently small fixed $c$.
+The bounded differences inequality also yields, outside probability
+$4\exp(-\Omega(J^2/n^3))$,
+\[
+ e(X)<y-pJ/4,\qquad e(X)+e(S,X)>y+pJ/4.
+\]
+Indeed the expectations are $y-pJ/2$ and $y+pJ/2$, and changing
+one selected vertex changes either quantity by at most $n$.
+As $HK\le4m^2$, we may fix $X$ satisfying both endpoint bounds
+and both count lower bounds. Some increment $d\in[1,R]$ occurs
+$k_0\gg n^{.48}/\log^2 n$ times.
+The large increments have total at least
+\[
+ KL/2\gg\frac m{\log^2 n}\min(s_2,n^{2/3}/s_2)
+ \gg\frac{n^{1.03}}{\log^2 n}.
+\]
+The two windows are disjoint, so all these switches have distinct
+endpoints even if the two dyadic ranges coincide.
+
+\medskip
+\noindent\textbf{Reaching the prescribed integer.}
+The $k_0$ repeated switches supply every multiple of $d$ from $0$
+to $k_0d$. Among any $d$ remaining large increments, two of the
+$d+1$ partial sums agree modulo $d$. Use the intervening group as
+one switch, of increment divisible by $d$ and at most $dL$.
+As $L\le k_0+1$, this extends the progression without a gap.
+Fewer than $d$ increments remain at the end, so the final progression
+reaches some $W$ with $W/n\to\infty$.
+
+Choose the columns of $W_i$ in the order $i=3,2,1$.
+The signed increment of $P_i$ from its own six columns ranges over seven
+consecutive integers. Earlier column packs have equal entries on the
+two rows of $P_i$, so we can prescribe the increment modulo $d$ to be
+$2^{i-1}$. All ordinary switches use rows of $C$, hence their increments
+are unaffected. Orient every switch from smaller to larger edge count.
+The three special increments are congruent to $\pm1,\pm2,\pm4$ modulo
+$d$; their subset sums are a translate modulo $d$ of $0,\ldots,7$.
+Every residue therefore has a nonnegative representative of size
+at most $U=3n$. Together the switches realize every increment in $[U,W]$.
+
+Start with $X$, the chosen witness columns and the low side of each
+switch used. Add all remaining vertices of $S$ outside its switch
+endpoints in any order, including vertices discarded during the searches.
+Write $B_j$ for the resulting prefix edge counts. Since $S$ is
+homogeneous and each side of a switch has equal size, all switch
+increments stay fixed throughout this path. We have
+\[
+ B_0\le e(X)+O_R(mn),\qquad
+ B_{\mathrm{end}}\ge e(X)+e(S,X)-O_R(mn).
+\]
+Here $mn=o(J)$. The largest $j$ with $B_j+U\le y$ exists and precedes
+the end. A single vertex adds at most $n$ edges, whence
+$U\le y-B_j<U+n\le W$. The required induced subgraph follows.
+
+If $y$ is missing, only the extraction alternative can occur.
+Until at least $n/4$ vertices have been extracted, more than $n/4$
+unused high-degree vertices remain, so the construction repeats.
+\end{proof}
+
+\section{Induced edge counts from a quotient matrix}
+
+\begin{lemma}\label{lem:quotient}
+Fix positive constants $a,b,\rho,c_0$ with $a+b\le1$.
+Let $G$ be a graph on $n$ vertices with $E=e(G)\ge c_0n^2/\log^2 n$,
+and let $aE\le y\le(1-b)E$ be an integer.
+Suppose that pairwise disjoint homogeneous sets $P_1,\ldots,P_k$,
+each of size $h=\floor{n^{0.66}}$, cover at least $\rho n$ vertices.
+Suppose also that
+\[
+ |N_G(v)\triangle N_G(w)|\le D=2n^{0.12}+2
+ \qquad(v,w\in P_i,\ 1\le i\le k).
+\]
+For all sufficiently large $n$, either $G$ has an induced subgraph
+with exactly $y$ edges, or there is a set $W$ of $\Omega_\rho(n)$
+vertices with
+\[
+ \min\{e(G[W]),e(\overline G[W])\}=O(n^2D/h).
+\]
+\end{lemma}
+\begin{proof}
+Define a symmetric binary matrix $Q$ indexed by the sets $P_i$.
+For $i\ne j$, let $Q_{ij}$ be the majority adjacency value between
+$P_i$ and $P_j$, breaking ties symmetrically. Let $Q_{ii}$ be the
+common adjacency value on distinct vertices of $P_i$. For two
+distinct sets $P_i,P_j$ let $z$ be their edge density.
+Draw one vertex uniformly from each set, then redraw first the
+vertex in $P_i$ and next the vertex in $P_j$, independently.
+At each redraw the probability that adjacency changes is at most
+$D/h$. The initial and final adjacency values are independent,
+so $2z(1-z)\le2D/h$. Thus the average vertex of $P_i$ has at most
+$2D$ exceptions to $Q_{ij}$ in $P_j$. Any two vertices in $P_i$
+differ on at most $D$ vertices of $P_j$, so every vertex has at
+most $3D$ exceptions there.
+
+Let $g$ be a sufficiently large absolute constant, chosen below.
+If $Q$ has fewer than $g$ distinct rows, some class of equal rows
+indexes a union $W$ of size at least $\rho n/g$. By symmetry the
+submatrix on this class is constant, including its diagonal.
+Summing the exception bound over its vertices and sets shows that
+at most $3Dn^2/h$ unordered pairs of $W$ disagree with this value.
+This proves the second conclusion.
+
+\medskip
+\noindent\textbf{Five rectangles.}
+Suppose that $Q$ has at least $g$ distinct rows.
+Restrict the row indices to a common diagonal value $s\in\{0,1\}$
+while retaining at least $g/2$ distinct rows. Set $\sigma=2s-1$.
+We extract five $2\times2$ submatrices in order.
+At a step with $u\ge5$ distinct restricted rows, separate the
+available columns by their diagonal value. Independently flipping
+all the bits in either column class gives orbits of at most four
+binary strings. Two rows in different orbits thus agree in one
+column and differ in another column of the same class. Take these
+two rows and columns. Their alternating sum
+$\gamma=Q_{11}-Q_{12}-Q_{21}+Q_{22}$ in local coordinates belongs
+to $\{-1,1\}$.
+
+Delete the at most four indices just used from both sides.
+At least $(u-4)/16$ distinct restricted rows remain, since deleting
+four coordinates can identify at most 16 strings.
+Partition the remaining rows and columns separately by their
+adjacency signatures to the deleted indices. There are at most
+16 parts on each side. Some row part still has at least $(u-4)/256$
+distinct strings. On this part a row is determined by its restrictions
+to the column parts, so one column part retains at least
+$((u-4)/256)^{1/16}$ distinct strings. Continue with these two parts.
+Taking $g$ large enough permits five steps.
+Each earlier index has one common value on the two rows of any
+later rectangle and one common value on its two columns.
+
+\medskip
+\noindent\textbf{Realizing the matrix.}
+Put $M=\floor{n^{0.51}}$. For each of the two row roles and two
+column roles of each rectangle, choose a disjoint set of $2M$ vertices
+from the corresponding $P_i$. A pool used as both a row and a column
+in the same rectangle supplies two disjoint sets. We can choose
+the vertices successively so that all adjacencies between these sets
+agree with $Q$. Indeed, each earlier vertex forbids at most $3D$
+vertices of another pool, and distinct vertices in the same pool
+already have the prescribed adjacency. In total we exclude
+$O(M(D+1))=o(h)$ vertices from any one pool.
+In each chosen set designate a representative.
+Discard all vertices outside the chosen sets that distinguish a chosen
+vertex from its representative. The hypothesis on neighborhoods in the
+entire graph bounds the total discarded by $O(MD)$.
+Every remaining outside vertex therefore sees each chosen set uniformly.
+
+Order the remaining outside vertices arbitrarily. For the prefix of
+length $j$, let $F_j$ be its induced edge count together with $M$ vertices
+from each chosen set. The uniform adjacencies make the choice of these
+vertices immaterial. We have $F_0=O(M^2)=o(E)$, the final configuration
+omits $O(M(D+1))$ vertices and hence has $E-o(E)$ edges, and
+$0\le F_{j+1}-F_j\le n$. Fix the first prefix for which
+$F_j\ge y-10\sigma n$. Then $9n\le\sigma(y-F_j)\le11n$.
+
+\medskip
+\noindent\textbf{Adjusting the occupancies.}
+Within a rectangle allow the two row occupancies to be $M+x,M-x$
+and the two column occupancies to be $M+z,M-z$.
+Edges between two rectangles contribute at most a linear term in
+the variables of the earlier one. Indeed, each earlier index sees
+the two later row sets uniformly, and their total occupancy is $2M$.
+The same holds for the later column sets.
+Consequently the total change from $F_j$ is a sum of five expressions
+of the form
+\[
+ a_1x^2+b_1z^2+\gamma xz+Ax+Bz.
+\]
+The two internal row counts contribute
+$s\bigl(\binom{M+x}{2}+\binom{M-x}{2}\bigr)$ and the edges between
+them contribute $q(M+x)(M-x)$ for $q\in\{0,1\}$.
+Thus $a_1=s-q\in\{0,\sigma\}$.
+The two column indices have equal diagonal values, so the same
+calculation gives $b_1\in\{-1,0,1\}$.
+The mixed coefficient is the alternating sum computed above.
+The integers $A,B$ are $O(n)$, since increasing $x$ or $z$ from
+zero to one exchanges one vertex.
+
+For each rectangle use an integer variable $t$ and a bit $c$ and set
+\[
+ (x,z)=
+ \begin{cases}
+ (t,c),&a_1\ne0,\\
+ (\gamma(\sigma-b_1)t+c,t),&a_1=0.
+ \end{cases}
+\]
+In both cases the coefficient of $t^2$ is $\sigma$, and changing $c$
+from zero to one changes the coefficient of $t$ by $\gamma$.
+Choose $c$ to make this coefficient even in each rectangle.
+At $t=0$ each such change exchanges only one vertex, so the adjusted
+baseline differs from $F_j$ by at most $5n$.
+On the fixed prefix it now suffices to solve
+\[
+ \sum_{i=1}^5(t_i^2+2u_it_i)=T,\qquad
+ u_i\in\Z,\quad |u_i|=O(n),\quad 4n\le T\le16n.
+\]
+Let $R^2=\norm u_2^2+T$ and choose a point of the sphere
+$S^4(R)\subseteq\R^5$ closest to $u$. Its distance from $u$ is at
+most $\sqrt T$. Sardari's spherical cap theorem
+\cite[Corollary~1.9, p.~5 of arXiv v4]{Sardari} gives a lattice
+point in every cap of diameter $Y$ with
+$C_\eta R^{1/2+\eta}\le Y\le R$ whenever $R^2$ is an integer.
+Here $R\to\infty$ and $R=O(n)$, so we may take $\eta=0.004$ and
+$Y=R^{0.505}$. A cap centered at the chosen point contains
+$v\in\Z^5$ with $\norm{v-u}_2\le\sqrt T+Y=o(M)$.
+Taking $t=v-u$ solves the equation. In each rectangle
+$|x|,|z|\le2|t_i|+1\le M$, so all occupancies are available among
+its chosen vertices. They give an induced subgraph of $G$ with
+exactly $y$ edges.
+\end{proof}
+
+\section{Proof of the near-full interval theorem}\label{sec:assemble}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Theorem~\ref{thm:band} it suffices to exclude a sequence of missing
+integers $aE\le y\le(1-b)E$, where $a,b>0$, $a+b<1$ are fixed,
+$E=e(G)$, $n\to\infty$, and $q(G)/n\to0$.
+Write $\tau=\min(a,b)$ and $\ell=\log(2+n)$.
+
+\medskip
+\noindent\textbf{A sparse colour.}
+Suppose there is a set $S_0$ of at least $cn$ vertices, for fixed
+$c>0$, with $o(n^2/\ell)$ pairs of one colour.
+Take the $\floor{\tau|S_0|/12}$ vertices of lowest original degree in
+$S_0$ as $S$. Then $s=|S|\asymp n$ and
+$\sum_{v\in S}d_G(v)\le\tau E/6$, by averaging.
+Both endpoints in Lemma~\ref{lem:sparsecolour} bracket $y$, and its
+two asymptotic assumptions follow from the sparse colour and
+$q(G)=o(n)$. This contradicts the choice of $y$.
+We may thus exclude such a set on every subsequence. In particular
+$E\ge n^2/\ell^2$ eventually. At least $n/2$ vertices have degree
+at least $n^{.999}$, since otherwise the remaining vertices supply
+a set with $O(n^{1.999})$ edges.
+
+\medskip
+\noindent\textbf{Homogeneous sets.}
+If every set of at least $n/4$ vertices contains a homogeneous set
+of size $s_0=\floor{n^{.99}}$, apply Lemma~\ref{lem:switch}.
+Its second conclusion, followed by Lemma~\ref{lem:quotient},
+gives a linear set with $O(n^{2+.12-.66})$ pairs of one colour.
+This is the preceding contradiction.
+Thus there is a set $W$ of at least $n/4$ vertices with
+$q(G[W])<s_0$. Put $\rho=\tau/100$, and take the $\floor{\rho n}$
+vertices in $W$ of smallest original degree as $U$. It follows that
+\[
+ q(G[U])\le n^{1-\kappa_0},\quad \kappa_0=1/100,\qquad
+ \sum_{v\in U}d_G(v)\le8\rho E\le\tau E/5.
+\]
+In particular $e_G(S)/4\le y\le e_G(V(G)\setminus S)$ for every
+$S\subseteq U$.
+
+\medskip
+\noindent\textbf{Projection onto blocks.}
+Choose $h$ sufficiently large for Lemma~\ref{lem:pairs} with these
+$a,b,\rho$. Put
+\[
+ \xi=\kappa_0/4^{2h+2},\qquad\kappa=\kappa_0/2,\qquad
+ g=\min(\xi,\kappa)/1000,\qquad\lambda=g/100,\qquad r=\ceil{8/\lambda}.
+\]
+Use Lemma~\ref{lem:external} with the fair independent law on $U$
+to choose $X_0$. Bin vertices by their slopes $d_{X_0}(v)+d_U(v)/2$
+in intervals of length $n^{1-g}$. Divide each bin into blocks of size
+$b_0=8\floor{n^{1-2g}/8}$ and ignore its last incomplete block.
+The union $V$ of full blocks loses $O(n^gb_0)=O(n^{1-g})$ vertices.
+Every full block $C$ satisfies
+$q(G[C])\le n^{1-\kappa_0}\le b_0^{1-\kappa}$ eventually.
+Let $P$ subtract the mean on each block and let $F=PA_VP$, where
+$A_V$ is the original adjacency matrix on $V$.
+If $\ell\sum_{j\ge r}s_j(F)^2/n^2$ is bounded away from zero on a
+subsequence, Lemma~\ref{lem:spectral} realizes $y$ there.
+Consequently, on our sequence,
+\begin{equation}\tag{10}\label{eq:tail}
+ \sum_{j\ge r}s_j(F)^2=o(n^2/\ell).
+\end{equation}
+
+\medskip
+\noindent\textbf{Finding the prescribed copies.}
+Every subset of $U$ of size at least $n^{1-\xi}$ contains
+$K_h\sqcup\overline{K_h}$ as an induced subgraph for all large $n$.
+Indeed, at step $j<2h$ let the current pool have size
+$s\ge n^{1-4^j\xi}$. If the desired colour has at most
+$s^4/(n^2\ell^2)$ pairs, Lemma~\ref{lem:sparsecolour} applies along
+any subsequence of such failures. Its second condition follows from
+\[
+ q(G[S])n^2/s^3\le n^{-\kappa_0+3\cdot4^j\xi}=o(1).
+\]
+Its first condition has a factor $1/\ell$ to spare, and the endpoints
+were checked for every subset of $U$. Thus no such failures occur for
+large $n$, since the step and colour have finitely many possibilities.
+Some vertex has more than $2s^3/(n^2\ell^2)\ge n^{1-4^{j+1}\xi}$
+neighbours of that colour. Keep those neighbours as the next pool.
+Choose the nonedge colour for the first $h$ choices and the edge colour
+for the last $h$. This produces the claimed induced copy.
+
+Let $\Pi$ project onto the first $r-1$ right singular directions of $F$,
+and write $F=F\Pi+Z$, so $\norm Z_F^2=o(n^2/\ell)$.
+Every row of $F$ has norm at most $4\sqrt n$, by expanding the two
+block-centering operations. A Euclidean net of radius
+$\sqrt n/\ell^{3/2}$ in the projected row ball has at most
+$(1+8\ell^{3/2})^{r-1}$ points, by the volume bound.
+Refine each block by assigning projected rows to nearest net points.
+Since the number of blocks is $O(n^{2g})$, there are at most
+$n^{\xi/2}$ resulting classes for large $n$.
+A maximal packing of the prescribed copies within each class leaves
+fewer than $n^{1-\xi}$ unused vertices there.
+All classes together lose $o(n)$ vertices, so the packing has
+$t\ge\rho n/(8h)$ copies.
+
+Pair their clique and isolated vertices bijectively within each copy.
+Let $D$ have rows $e_u-e_v$ for these ordered pairs.
+Then $DD^T=2I$, and $DP=D$ since each pair is in one block.
+The interaction coefficients are the off-diagonal entries of
+$DA_VD^T=DFD^T$. If $M_0$ counts the nonzero unordered coefficients,
+their integrality yields
+\[
+ 2M_0\le\norm{DFD^T}_F^2
+ \le4\bigl(\norm{DF\Pi}_F^2+\norm{DZ}_F^2\bigr)
+ \le16htn/\ell^3+8\norm Z_F^2=o(n^2/\ell).
+\]
+Here projected rows in a class differ by at most twice the net radius.
+All hypotheses of Lemma~\ref{lem:pairs} now hold for the original
+graph and the same integer $y$. The lemma gives $y\in \mathcal{E}(G)$,
+completing the contradiction.
+\end{proof}
+
+\appendix
+\section{Sparse interactions between prescribed pairs}\label{app:pairs}
+
+\begin{proof}[Proof of Lemma~\ref{lem:pairs}]
+We prune and match the pair coordinates before fixing their exterior.
+The resulting distribution must have both a prescribed integer mean
+and enough unit coefficients for Lemma~\ref{lem:sparse}.
+
+Write $t\ge\rho n/(8h)$ for the number of copies.
+In each of their $m=th$ prescribed pairs, an old coordinate chooses
+the clique vertex at value one and its isolated partner at value zero.
+Let $B_{ij}$ be the resulting mixed coefficients and let $H_0$ have
+an edge $ij$ when $B_{ij}\ne0$.
+All coefficients have absolute value at most two.
+Mark the $t\binom h2$ edges between coordinates from the same copy.
+Their coefficients are $+1$, and each coordinate has marked degree
+$h-1$. Write $M_0=e(H_0)=o(n^2/\ell)$.
+
+\medskip
+\noindent\textbf{Pruning and the external reference.}
+Put $x=(M_0\ell/n^2)^{1/4}$ and $g=\min\{\ell,x^{-1/2}\}$.
+Choose $F\subseteq V(H_0)$ to minimize
+\[
+ e(H_0[F])^{1/4}+\frac{|V(H_0)\setminus F|}{4g\sqrt n\,\ell^{1/4}}.
+\]
+Comparison with the full set loses at most $4gxn=o(n)$ coordinates.
+Let $M=e(H_0[F])$ and $D=\Delta(H_0[F])$.
+Comparison with the removal of one coordinate and concavity of the
+fourth root give $D\le M^{3/4}/(g\sqrt n\,\ell^{1/4})$.
+At most $h-1$ marks are lost per removed coordinate, so
+$M\ge t\binom h2-o(hn)$ and in particular $M\gg_{\rho,h}n$.
+Physically we exclude both vertices of each removed pair.
+Mixed coefficients on the remaining coordinates are unchanged.
+We now compute the reference expectation anew using independent fair
+choices on these remaining pairs. All other vertices of $U$ stay excluded.
+
+The external vertices run along a chain in $V(G)\setminus U$,
+starting with all of them and deleting a vertex of maximum current
+internal degree at each step. At its two ends the reference expectations
+are respectively at least $e(V(G)\setminus U)$ and at most $e(U)$.
+The low total degree in $U$ gives a margin of order $E$ on both sides
+of $y$. Since the chain steps are at most $n$, choose a reference
+$X_0$ at which the expectation is in $[y+10n,y+11n]$, as in
+Lemma~\ref{lem:external}.
+
+\medskip
+\noindent\textbf{A second matching.}
+Let $d_i$ be the difference between the two conditional expectations
+on coordinate $i$ at $X_0$, with all other coordinates fair.
+Each lies in $[-n,n]$, since changing the choice replaces one vertex.
+Bin these slopes in intervals of length $w=\floor{\sqrt{M/\ell}/g}$.
+Omit one coordinate from each odd bin and omit bins of remaining
+size less than $C(D+1)$, for a sufficiently large absolute constant
+$C$. The number $J$ of omitted coordinates and the parameters satisfy
+\[
+ J=O(Dn/w)=O(xn),\qquad DJ=O(M/g),\qquad
+ D/w=O(x),\quad D\ell/n\le x^3/g.
+\]
+Indeed $g\le\ell$ and $M\gg_{\rho,h}n$ imply $w\to\infty$.
+The omissions therefore touch $o(M)$ edges and $o(hn)$ marks.
+These coordinates remain fair for the moment.
+
+Choose independently a uniform perfect matching in each surviving
+bin. An eligible edge $ij$ is called clean if its endpoints belong
+to different matched pairs and it is the only support edge between
+those pairs. Expose the partner $i'$ of $i$, excluding $j$ and all
+neighbours of $j$. Then expose the partner of $j$, excluding the
+neighbours of $i$ and $i'$. At most $2D+O(1)$ choices are forbidden
+at either step, even within one bin. Thus the probability of failure
+for each edge is at most $1/100$ for large enough $C$.
+The expected sum of the failure proportions for all eligible edges
+and for eligible marks is at most $1/50$.
+Fix one matching for which this sum is at most $1/50$.
+
+For a matched pair $e=(u,v)$, constrain its two old coordinates to
+opposite values, leaving one new fair coordinate.
+For $f=(i,j)\ne e$ the mixed coefficient is
+\[
+ A_{ef}=B_{ui}-B_{uj}-B_{vi}+B_{vj}.
+\]
+Distinct clean edges give distinct nonzero $A_{ef}$.
+In particular, clean marks give distinct coefficients of absolute
+value one. The new symmetric matrix $A$, with diagonal zero,
+has coefficients bounded by eight, maximum support degree at most
+$2D$, and $\Omega(M)$ nonzero unordered entries.
+There are $\Omega(th^2)$ clean marks, at most $2h$ incident to any new
+coordinate. Thus $\Omega(th)$ rows contain a unit coefficient.
+If $s_e$ is the number of clean marks incident to $e$, then
+\[
+ R=\sum_e\norm{A_{e,*}}_2\ge\sum_e s_e/\sqrt{2h}
+ \gg th^{3/2}\gg\rho\sqrt h\,n.
+\]
+For example, for fixed $h\ge2$ and large $n$, at least $th^2/10$
+marks are clean. Thus $R\ge\rho\sqrt h\,n/64$.
+Choosing $\sqrt h>10^4/\rho$ in advance ensures that the polarization
+in Lemma~\ref{lem:mean} gives curvature exceeding $32n$.
+
+\medskip
+\noindent\textbf{Pinning, the field bound and the target.}
+In centered old coordinates $z_i\in\{-1/2,1/2\}$, the fair polynomial
+at $X_0$ has linear coefficients $d_i$.
+The constraint $z_v=-z_u$ changes its mean by $-B_{uv}/4$ per matched
+pair, hence by at most $n/4$ in total. Pin all omitted coordinates.
+Their conditional means bracket the new mean, and on a path between
+a minimizing and a maximizing assignment a single old choice changes
+the conditional mean by at most $n$. Fix an assignment within $n$
+of the new mean. For any such assignment, writing $L_0$ for the
+pinned coordinates, the new centered slope is
+\[
+ d_u-d_v+\sum_{l\in L_0}(B_{ul}-B_{vl})z_l.
+\]
+Its absolute value is at most $w+2D$. Passing to uncentered zero-one
+variables costs $O(D)$ more in each linear coefficient.
+
+At $X_0$ the pinned fair mean is now in $[y+7n,y+14n]$.
+The pinned law is now fixed independently of any further external
+deletions. Lemma~\ref{lem:external} continues the same chain
+by $O_a(\ell^2)$ steps until its fair means cross $y$, with each step
+at most $n$. Each deletion changes a new slope by at most two, the
+difference of the two old slope changes.
+Lemma~\ref{lem:mean} at the appropriate end of the crossing step
+supplies independent probabilities in $[1/4,3/4]$ with mean exactly $y$.
+All the polynomials on this chain count induced edges in the original graph.
+
+The raw linear coefficients on the chosen step have absolute value
+$O(w+D+\ell^2+1)$. In zero-one variables they are integers by evaluation
+on the empty and singleton assignments. We have
+\[
+ \frac{M}{\ell(w+D+\ell^2+1)^2}\longrightarrow\infty,\qquad
+ \frac{th}{(D+1)\ell}\longrightarrow\infty.
+\]
+The first limit follows from $M/(w^2\ell)\ge g^2$, $D/w=o(1)$,
+and $\ell^5=o(M)$. The second follows from $th\ge\rho n/8$
+and $D\ell/n=o(1)$. These bounds supply the two gates of
+Lemma~\ref{lem:sparse} for that fixed polynomial.
+Its positive atom at the integer mean gives the asserted vertex set.
+\end{proof}
+
+\section*{AI declaration}
+This work was completed by GPT-6.2.
+
+\begin{thebibliography}{9}
+\bibitem{AKS}
+N.~Alon, M.~Krivelevich and B.~Sudakov, Induced subgraphs of prescribed size,
+\emph{J. Graph Theory} \textbf{43} (2003), 239--251.
+\href{https://doi.org/10.1002/jgt.10117}{doi:10.1002/jgt.10117}.
+
+\bibitem{BS}
+E.~Blais and C.~Seth, Testing graph properties with the container method,
+\emph{SIAM J. Comput.} \textbf{54} (2025), 1626--1642.
+\href{https://doi.org/10.1137/24M1653173}{doi:10.1137/24M1653173}.
+We use the numbering of arXiv:2308.03289, Section~2.2.
+
+\bibitem{Finner}
+H.~Finner, A generalization of H\"older's inequality and some probability
+inequalities, \emph{Ann. Probab.} \textbf{20} (1992), 1893--1901.
+\href{https://doi.org/10.1214/aop/1176989534}{doi:10.1214/aop/1176989534}.
+
+\bibitem{Hoeffding}
+W.~Hoeffding, Probability inequalities for sums of bounded random variables,
+\emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13--30.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+
+\bibitem{KSSS}
+M.~Kwan, A.~Sah, L.~Sauermann and M.~Sawhney, Anticoncentration in Ramsey graphs
+and a proof of the Erd\H{o}s--McKay conjecture,
+\emph{Forum Math. Pi} \textbf{11} (2023), e21.
+\href{https://doi.org/10.1017/fmp.2023.17}{doi:10.1017/fmp.2023.17}.
+
+\bibitem{MOO}
+E.~Mossel, R.~O'Donnell and K.~Oleszkiewicz, Noise stability of functions with
+low influences: invariance and optimality,
+\emph{Ann. of Math.} \textbf{171} (2010), 295--341.
+\href{https://doi.org/10.4007/annals.2010.171.295}{doi:10.4007/annals.2010.171.295}.
+
+\bibitem{Sardari}
+N.~T.~Sardari, Optimal strong approximation for quadratic forms,
+\emph{Duke Math. J.} \textbf{168} (2019), 1887--1927.
+\href{https://arxiv.org/abs/1510.00462v4}{arXiv:1510.00462v4}, Corollary~1.9.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1693 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{candidate}[theorem]{Candidate lemma}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Cyc}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}[1]{\lvert #1\rvert}
+\newcommand{\review}[1]{%
+  \par\smallskip\noindent
+  \textbf{Verification note.} \emph{#1}\par\smallskip
+}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  showstringspaces=false,
+  frame=single
+}
+
+\title{On the asymptotic extremal number of vertex-disjoint
+cycles of consecutive even lengths}
+\author{}
+\date{}
+\hypersetup{pdftitle={On the asymptotic extremal number of vertex-disjoint cycles of consecutive even lengths},pdfauthor={},pdfsubject={Preliminary manuscript; candidate proof},pdfkeywords={Verstraete conjecture, vertex-disjoint cycles, consecutive even lengths, extremal graph theory}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a fixed positive integer $k$, let $f_k(n)$ be the maximum
+number of edges in an $n$-vertex simple graph containing no $k$
+pairwise vertex-disjoint cycles whose lengths form an arithmetic
+progression of common difference two consisting of even integers.
+Put $s=k(k+3)/2$. We investigate the proposed asymptotic formula
+$f_k(n)=(s-1+o(1))n$ for every fixed $k\geq 2$.
+We give a lower bound of $(s-1)n-\binom{s}{2}+1$ and a conditional
+upper bound with the same leading coefficient. The reduction uses
+a small exceptional set, repeatable paths with prescribed endpoints,
+and weighted estimates for the remaining graph.
+We include proposed proofs of the required short-cycle estimates
+and specify the parts that still require verification.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs in this paper are finite and simple. We write $|G|$
+and $e(G)$ for the number of vertices and edges of $G$.
+A collection of disjoint cycles always means a collection of
+pairwise vertex-disjoint cycles.
+
+For $k\geq 1$, let $\mathcal F_k$ be the family of graphs
+\[
+ \bigcup_{j=0}^{k-1} C_{2\ell+2j},
+ \qquad \ell\geq 2,
+\]
+where the union is vertex-disjoint. Define
+\[
+ f_k(n)=\operatorname{ex}(n,\mathcal F_k),
+ \qquad
+ s=s_k=\sum_{j=2}^{k+1}j=\frac{k(k+3)}2.
+\]
+
+Verstra\"ete \cite{Verstraete2002} proposed the following conjecture
+in connection with a question of H\"aggkvist and Scott.
+
+\begin{conjecture}[Verstra\"ete]
+Every graph of average degree at least $(k+1)(k+2)$ contains a
+member of $\mathcal F_k$.
+\end{conjecture}
+
+Gao and Ma \cite{GM} proved this conjecture for $k\geq 19$ and
+sufficiently large graphs. They also proved that, for every
+$\eps>0$, average degree at least $k^2+3k-2+\eps$ suffices
+when $k$ is sufficiently large in terms of $\eps$ and the graph
+has sufficiently many vertices. Their Theorem~8 gives the
+sufficient average degree $14+\eps$ for $k=2$ and sufficiently
+large graphs.
+
+The following question concerns the leading coefficient for each
+fixed $k$.
+
+\begin{conjecture}\label{conj:asymptotic}
+For every fixed integer $k\geq 2$,
+\[
+ f_k(n)=\left(\frac{k(k+3)}2-1+o_k(1)\right)n.
+\]
+\end{conjecture}
+
+The distinction between the quantifiers is important. Throughout
+this paper $k$ is fixed before $n$ tends to infinity. We do not
+address the unrestricted finite-order version of the first
+conjecture.
+
+There is a separate extremal problem in which the cycles need
+not be disjoint. Results about that problem will be used as local
+tools. In particular, Gao, Li, Ma and Xie \cite{GLMX} determined
+the sharp linear upper bound for two consecutive even cycle
+lengths. The recent work of Chen et al.\ \cite{CLWWY} gives the
+corresponding sharp bound for sufficiently large numbers of
+consecutive even lengths. The disjointness requirement necessitates
+an additional argument.
+
+\subsection{The lower bound}
+
+\begin{proposition}\label{prop:lower}
+For every $k\geq 2$ and $n\geq s+1$,
+\[
+ f_k(n)\geq (s-1)n-\binom{s}{2}+1.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $A$ be a clique of order $s-1$ and let $B$ be a set of
+$n-s+1$ vertices spanning precisely one edge. Add all edges
+between $A$ and $B$.
+
+Every cycle of length $2j$ contains at least $j$ vertices of $A$.
+Indeed, the number of vertices of $B$ on the cycle exceeds the
+number of vertices of $A$ by at most one, and their sum is even.
+Hence $k$ disjoint cycles of the required lengths would occupy at
+least
+\[
+ \sum_{j=2}^{k+1}j=s
+\]
+vertices of $A$, which is impossible. The claimed edge count follows
+by direct calculation.
+\end{proof}
+
+For completeness, $k=1$ has a different answer. A graph without
+an even cycle has only edges and odd cycles as its nontrivial
+blocks. Thus
+\[
+ f_1(n)=\left\lfloor\frac32(n-1)\right\rfloor.
+\]
+
+\subsection{Status and organization}
+
+The upper-bound argument below is conditional on the short-cycle
+estimates in Section~\ref{sec:estimates}. Proposed derivations are
+given in Sections~\ref{sec:expansion}--\ref{sec:two}.
+The principal verification issues concern the preservation of
+a suitable large block under repeated deletions, prescribed-endpoint
+paths in peripheral components, and the weighted estimate for
+$k=2$. These issues are recorded explicitly.
+
+The exceptional-set reduction and the subsequent edge budgets
+are presented separately so that they can be checked independently
+of the short-cycle arguments.
+
+\section{Short-cycle estimates}\label{sec:estimates}
+
+Write $t=\log n$. For a constant $C=C(k)>0$, let
+\[
+ L=\lfloor t^C\rfloor.
+\]
+A \emph{short $k$-interval} is a collection of $k$ cycles of
+lengths $2\ell,2\ell+2,\ldots,2\ell+2k-2$, all at most $L$.
+The cycles in a short interval may intersect.
+
+We formulate the estimates required by the reduction.
+
+\begin{candidate}\label{cand:short}
+For fixed $k\geq 3$ and $\eta>0$, there exists a choice of $C$
+such that the following holds for sufficiently large $n$.
+Every graph $H$ of order at most $n$ without a short $k$-interval
+satisfies
+\[
+ e(H)\leq(2k+\eta)|H|.
+ \tag{S1}
+\]
+If $k=3$ and $H$ is $C_4$-free or $C_6$-free, then
+\[
+ e(H)\leq(5+\eta)|H|.
+ \tag{S2}
+\]
+\end{candidate}
+
+\begin{candidate}\label{cand:two}
+For every $\eta>0$, there is a choice of $C$ such that, for
+sufficiently large $n$, every graph $H$ of order at most $n$
+without a short $2$-interval has the following properties.
+\begin{enumerate}
+\item If $H$ is bipartite or $C_4$-free, then
+\[
+ e(H)\leq(2+\eta)|H|.
+ \tag{S3}
+\]
+\item If $H$ is $C_6$-free and
+$V(H)=X\mathbin{\dot\cup}Y\mathbin{\dot\cup}Z$ with
+$N_H(X)\subseteq Z$, then
+\[
+ e(H)\leq 2|X|+3|Y|+4|Z|+\eta|H|.
+ \tag{S4}
+\]
+\end{enumerate}
+\end{candidate}
+
+\begin{theorem}[Conditional upper bound]\label{thm:conditional}
+Assume the estimates in Candidate Lemmas~\ref{cand:short}
+and~\ref{cand:two} and the finite selection assertions in
+Lemma~\ref{lem:finite}. Then Conjecture~\ref{conj:asymptotic}
+holds.
+\end{theorem}
+
+\section{The exceptional set}\label{sec:exceptional}
+
+Fix $k\geq 2$ and $\eps>0$. Let $G$ be an $\mathcal F_k$-free
+graph of order $n$. We may assume that $e(G)\leq(s+2)n$,
+since otherwise we may pass to a spanning subgraph with
+$\lfloor(s+2)n\rfloor$ edges.
+
+For each possible short interval of lengths, take a maximal
+collection of vertex-disjoint witnesses. A witness is the union
+of one cycle of each prescribed length. Each collection contains
+at most $k-1$ witnesses, since otherwise we could choose a
+different prescribed length from each of $k$ disjoint witnesses.
+
+Let $S_0$ contain all vertices of these witnesses. Thus
+$|S_0|=O_k(L^2)$ and $G-S_0$ contains no short $k$-interval.
+
+Put $M=100(s+1)$. For each of the lengths $4$ and $6$, if
+$G$ contains $M$ vertex-disjoint cycles of that length, call the
+length \emph{available}. Otherwise add the vertices of a maximal
+collection of disjoint cycles of that length to $S_0$. A length
+which is not available does not occur in $G-S_0$.
+
+When $k=2$ and $G$ has a six-cycle, we additionally include the
+vertices of one six-cycle in $S_0$.
+
+\subsection{Enlargement}
+
+Given a set $S$, define $S^+\supseteq S$ as follows.
+
+For every pair $a,b\in S$ and every integer $2\leq h\leq 2k+2$,
+consider paths of length $h$ from $a$ to $b$ whose internal
+vertices lie outside $S$. If $a=b$, consider simple cycles
+through $a$ with all other vertices outside $S$.
+
+Choose a maximal collection of internally disjoint such paths,
+stopping when the collection reaches size $M$. If its size is
+less than $M$, add all its internal vertices to $S^+$.
+
+For every subset $A\subseteq S$ with $2\leq |A|\leq s$, if $A$
+has fewer than $M$ common neighbors outside $S$, add all these
+neighbors to $S^+$.
+
+There is a constant $c_k$ such that
+\[
+ |S^+|\leq c_k(|S|+1)^s.
+\]
+Iterate this operation a fixed number
+$r>\frac{s+2}{\eps}$ of times. The resulting sets have
+polylogarithmic order, where the exponent can depend on
+$k$ and $\eps$.
+
+The edge sets
+\[
+ E(S_{i+1}\setminus S_i,V(G)\setminus S_{i+1})
+\]
+are pairwise disjoint. Consequently some step satisfies
+\[
+ e(S_{i+1}\setminus S_i,V(G)\setminus S_{i+1})\leq\eps n.
+\]
+
+Fix this step and put
+\[
+ S=S_i,\qquad R=V(G)\setminus S_{i+1},\qquad
+ A_x=N_G(x)\cap S,\qquad q_x=|A_x|\quad(x\in R).
+\]
+Then
+\[
+ e(G)\leq e(G[R])+\sum_{x\in R}q_x+\eps n+o(n).
+ \tag{2}
+\]
+
+\begin{lemma}\label{lem:repeat}
+Every path of length at most $2k+2$ with endpoints in $S$
+and internal vertices in $R$ has $M$ internally disjoint
+realizations of the same length and with the same endpoints,
+whose internal vertices lie outside $S$. The corresponding
+statement holds for a cycle meeting $S$ in one vertex.
+Moreover,
+\[
+ q_x\leq s-1\qquad(x\in R).
+ \tag{3}
+\]
+\end{lemma}
+
+\begin{proof}
+If fewer than $M$ paths had been selected for the specified
+endpoints and length, their internal vertices would have been
+added to $S_{i+1}$. The path in $R$ would contradict maximality.
+
+If $q_x\geq s$, choose an $s$-element subset of $A_x$. It has
+at least $M$ common neighbors outside $S$, and hence yields a
+copy of $K_{s,s}$. This contains disjoint cycles of lengths
+$4,6,\ldots,2k+2$.
+\end{proof}
+
+We will use half-lengths when specifying paths of even length.
+A path of half-length $j$ has $2j$ edges.
+
+If $x_0x_1\cdots x_{2b}$ is a path in $G[R]$, put
+$B_i=A_{x_{2i}}$. For $u\in B_i$ and $v\in B_j$, there is
+a repeatable path of half-length
+\[
+ 1+|i-j|.
+ \tag{4}
+\]
+If $u=v$ and $i\ne j$, this gives a cycle using precisely
+one vertex of $S$. If $i=j$ and $u\ne v$, we obtain a path
+of half-length one.
+
+Whenever a construction assigns disjoint sets of exceptional
+vertices to different cycles, the required path realizations
+can be chosen greedily. At each step fewer than $M$ vertices
+outside $S$ have been used. Each such vertex excludes at most
+one member of an internally disjoint collection. The total
+number of vertices in the desired cycles is $2s$.
+Available cycles can be selected last by the same argument.
+
+\begin{lemma}\label{lem:max}
+If $q_x=s-1$, then $x$ has no neighbor $y\in R$ with $q_y>0$.
+\end{lemma}
+
+\begin{proof}
+Choose distinct $a\in A_x$ and $b\in A_y$. Two realizations
+of the path $axyb$ give a six-cycle. The other prescribed cycles
+need $s-3$ exceptional vertices, and
+$|A_x\setminus\{a,b\}|\geq s-3$.
+\end{proof}
+
+\section{Selection and edge counting}\label{sec:count}
+
+We first give the selection arguments. A cycle of half-length
+$j$ constructed entirely from the two-edge paths supplied by
+one set $A_x$ uses $j$ distinct elements of $A_x$.
+
+\subsection{Long paths with large endpoint sets}
+
+\begin{lemma}\label{lem:large}
+Let $k\geq6$ and put
+\[
+ b=\left\lfloor\frac{k-1}{2}\right\rfloor,\qquad
+ r_0=2k+\left\lfloor\frac k2\right\rfloor,\qquad
+ T=r_0-3.
+\]
+There is no path of length $2b$ in $G[R]$ whose even-position
+vertices all satisfy $q_x\geq T$.
+\end{lemma}
+
+\begin{proof}
+Use the notation of (4). For each $2\leq j\leq k+1$, let
+$h=\lfloor(j-2)/2\rfloor$. Two realizations of a path between
+positions at distance $h$ in the sequence $B_0,\ldots,B_b$
+give a cycle of half-length $j$ when $j$ is even. This requires
+two exceptional vertices. When $j$ is odd, insert a path of
+half-length one using one extra exceptional vertex at one end.
+
+The total number of exceptional vertices required is $r_0$.
+Each choice is a request for one element of one specified set
+$B_i$.
+
+Suppose $|B_i\cup B_j|\geq r_0$ for some $i\ne j$. Assign the
+two requests for the four-cycle to $B_i$ and the three requests
+for the six-cycle to $B_j$. The eight-cycle can be chosen to
+use $B_i$ and one adjacent position, so $B_i$ also receives
+at least three requests. Any subcollection of requests involving
+both $B_i$ and $B_j$ has at least $r_0$ available elements.
+A subcollection missing one of them contains at most $r_0-3$
+requests. Hall's theorem gives a system of distinct representatives.
+
+Otherwise every two sets intersect in at least
+$2T-r_0+1=r_0-5$ elements. Choose a single element of
+$B_0\cap B_1$ for the four-cycle and a different element of
+$B_0\cap B_2$ for the six-cycle. This saves three requests.
+All remaining requests can now be satisfied greedily.
+\end{proof}
+
+\begin{lemma}\label{lem:five}
+For $k=5$, there is no path of length four in $G[R]$ whose
+three even-position vertices all have at least eight neighbors
+in $S$.
+\end{lemma}
+
+\begin{proof}
+Write $A,B,C$ for the three sets in order. The standard
+construction in Lemma~\ref{lem:large} requires twelve requests.
+
+If a pair has union of size at least twelve, arrange that each
+member of this pair receives at least four requests. For the
+adjacent pair $A,B$, use $A$ twice for the four-cycle, $B$
+three times for the six-cycle, one of each for the eight-cycle,
+and two from $A$ and one from $B$ for the ten-cycle.
+For the pair $A,C$, use $A$ twice and $C$ three times for
+the first two cycles, one of $A,B$ each for the eight-cycle,
+and one of $A,C$ each for the twelve-cycle. Complete the
+remaining requests by the standard construction. Hall's
+condition follows as before.
+
+Otherwise all pairwise intersections have size at least five.
+Use one element of $A\cap B$ for the four-cycle and one of
+$A\cap C$ for the six-cycle. For the ten-cycle use one point
+of $A$ and one point of $B\cap C$, connected by paths of
+half-lengths two and three. The eight-cycle and the twelve-cycle
+each require two more points. Choose the three constrained
+intersection points first and the other five points greedily.
+\end{proof}
+
+\subsection{Finite selection assertions}
+
+\begin{lemma}[Finite selection assertions]\label{lem:finite}
+With the notation of (4), each of the following conditions
+allows the indicated disjoint cycles.
+\begin{enumerate}
+\item Four positions with sets of size at least three allow
+half-lengths $2,3,4$.
+\item Five positions with sets of size at least two, together
+with an additional three-element set supplying paths of
+half-length one, allow half-lengths $3,4$.
+\item Five positions with sets of size at least four allow
+half-lengths $2,3,4,5$.
+\end{enumerate}
+\end{lemma}
+
+The finite verification is described in Appendix~\ref{app:finite}.
+The additional set in part (2) need not be disjoint from the
+other sets.
+
+\begin{lemma}\label{lem:322}
+Suppose $k=3$ and the four-cycle is available. There is no
+path of length four with even-position sets $A,B,C$ of sizes
+at least $3,2,2$, respectively.
+\end{lemma}
+
+\begin{proof}
+If $A\cap C$ is nonempty, choose one of its elements for the
+six-cycle. Choose distinct remaining elements of $A$ and $B$
+for the eight-cycle.
+
+If $A\cap C=\varnothing$ and $B\setminus A\ne\varnothing$,
+use three elements of $A$ for the six-cycle, and one element
+of $B\setminus A$ and a different element of $C$ for the
+eight-cycle.
+
+In the remaining case $B\subseteq A$. Use two distinct elements
+of $B$ in the two respective cycles. Complete the six-cycle
+with another element of $A$ by paths of half-lengths one and
+two. Complete the eight-cycle with an element of $C$ by two
+paths of half-length two.
+\end{proof}
+
+\subsection{Path-free bipartite graphs}
+
+We use the Erd\H{o}s--Gallai path theorem in the form
+\[
+ P_{\ell+1}\not\subseteq H
+ \quad\Longrightarrow\quad
+ e(H)\leq\frac{\ell-1}{2}|H|,
+ \tag{5}
+\]
+where $P_{\ell+1}$ has $\ell$ edges.
+
+Let $B$ be a bipartite graph with parts $U,W$ containing
+no path of length $2b$ with both endpoints in $U$. Sequential
+deletion of vertices gives
+\[
+ e(B)\leq(b-1)|U|+b|W|.
+ \tag{6}
+\]
+Indeed, otherwise a remaining nonempty subgraph has minimum
+degrees at least $b$ and $b+1$ on the two sides, and a greedy
+extension starting in $U$ gives the forbidden path.
+
+\begin{lemma}\label{lem:bipcount}
+The following stronger bounds hold.
+\begin{enumerate}
+\item If $B$ is $C_4$-free and contains no six-edge path with
+both endpoints in $U$, then $e(B)\leq |U|+|W|$.
+\item If $B$ is $C_4$-free or $C_6$-free and contains no
+eight-edge path with both endpoints in $U$, then
+$e(B)\leq2|U|+2|W|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part (1), remove vertices of degree at most one. Any
+remaining component has a cycle. The only possible cycle
+length is six, since a longer cycle contains the forbidden
+path. A vertex outside a six-cycle adjacent to its $W$-side
+immediately produces the forbidden path. A vertex outside
+the cycle adjacent to its $U$-side must have a second neighbor.
+This gives either a four-cycle or a six-edge path with both
+endpoints in $U$. Thus the remaining components are six-cycles.
+
+For part (2), a violation gives a nonempty subgraph of
+minimum degree at least three. Take a longest path. It has
+at most eight edges, since any path of length nine contains
+an eight-edge subpath with both endpoints in $U$.
+The neighbors of an endpoint all lie on the path, at positions
+among $1,3,5,7$. Any three of these four positions have
+differences including both two and four. Together with the
+endpoint these differences give a four-cycle and a six-cycle,
+a contradiction.
+\end{proof}
+
+\subsection{The very large exceptional neighborhoods}
+
+We use the following elementary counting observation.
+Let $V\subseteq U\subseteq R$, put $P=U\setminus V$ and
+$W=R\setminus U$, and suppose there is no three-vertex path
+$xzy$ with $x\in V$ and $y\in U$.
+
+Every vertex with a neighbor in $V$ then has at most one
+neighbor in $U$. In particular a vertex of $P$ adjacent to
+$V$ is isolated in $G[P]$. If $e(G[P'])\leq a|P'|$ for
+every $P'\subseteq P$, where $a\geq1$, it follows that
+\[
+ e(G[U])\leq a|P|+\tfrac12|V|.
+ \tag{7}
+\]
+If an estimate $e(P,W')\leq c|P|+d|W'|$ holds for all
+$W'\subseteq W$, where $d\geq1$, then
+\[
+ e(U,W)\leq c|P|+d|W|.
+ \tag{8}
+\]
+In (7), vertices of exceptional degree $s-1$ require no
+allowance for edges within $U$, by Lemma~\ref{lem:max}.
+
+For $k\geq5$ let $U$ be the set of vertices of exceptional
+degree at least $T$, where $T$ is as in Lemma~\ref{lem:large}
+for $k\geq6$ and $T=8$ for $k=5$. Put
+\[
+ V=\{x:q_x\geq s-k+1\}.
+\]
+
+\begin{lemma}\label{lem:verylarge}
+There is no three-vertex path $xzy$ with $x\in V$ and $y\in U$.
+\end{lemma}
+
+\begin{proof}
+Write $A=A_x$, $B=A_y$, and $|A|=s-d$, where $1\leq d\leq k-1$.
+If $d\geq2$ and $|B\setminus A|\geq d$, construct the cycle
+of half-length $d$ using $B\setminus A$ and all the others
+using $A$. If $d=1$, the same argument works using the
+four-cycle when $|B\setminus A|\geq2$.
+
+We may therefore assume
+$|B\setminus A|\leq\max(1,d-1)$. Our choice of $T$ implies
+$|A\cap B|\geq d$.
+
+For each of the half-lengths $2,\ldots,d+1$, save one
+exceptional vertex. For half-length two use a single element
+of $A\cap B$. For each other half-length use a different element
+of $A\cap B$ and a second element of $A$ joined by a path of
+half-length two through the given three-vertex path. Complete
+the cycle with paths of half-length one within $A$.
+The total number of required points is now $s-d=|A|$.
+\end{proof}
+
+\subsection{Completion of the conditional proof for $k\geq5$}
+
+For $k\geq6$, Lemma~\ref{lem:large} and (5)--(8) give
+\[
+ e(G[U])\leq(b-\tfrac12)|P|+\tfrac12|V|,
+ \qquad
+ e(U,W)\leq(b-1)|P|+b|W|.
+\]
+For $k=5$ the same bounds hold with $b=2$ by
+Lemma~\ref{lem:five}.
+
+By (S1), the contribution per vertex to
+$e(G[R])+\sum_{x\in R}q_x$ is bounded as follows.
+\[
+\begin{array}{c|c}
+ \text{Class}&\text{Upper bound}\\ \hline
+ W & 2k+\eta+T-1+b\\
+ P & s-k+2b-\tfrac32\\
+ V & s-1
+\end{array}
+\]
+For the last line we used Lemma~\ref{lem:max} at exceptional
+degree $s-1$.
+
+For $k=5$, the first line is $19+\eta$. For $k\geq6$,
+direct substitution gives a bound at most $s-1+\eta$.
+The same inequality holds in the other lines. Consequently
+\[
+ e(G[R])+\sum_{x\in R}q_x\leq(s-1+\eta)|R|.
+ \tag{9}
+\]
+
+\subsection{The case $k=4$}
+
+Here $s=14$. Set
+\[
+ U=\{q_x\geq4\},\quad V=\{q_x\geq8\},\quad
+ P=U\setminus V,\quad W=R\setminus U.
+\]
+
+Lemma~\ref{lem:finite}(3) excludes eight-edge paths with all
+even-position vertices in $U$. If at least one of the four-cycle
+and six-cycle is unavailable, Lemma~\ref{lem:bipcount}(2)
+gives the cross-edge estimate.
+
+If both lengths are available, a path of length four with
+all three even-position sets of size at least four suffices.
+When two adjacent sets have union of size at least five,
+assign two and three requests to construct the eight-cycle
+and ten-cycle. Otherwise, after restricting to four-element
+sets, all three sets coincide. In that case paths of half-lengths
+two and three give the two cycles using four distinct points.
+
+We next exclude a three-vertex path $xzy$ with $x\in V$,
+$y\in U$. Write $A=A_x$ and $B=A_y$.
+If $|A\cap B|\geq2$, use one common point for the four-cycle,
+another common point and one further point of $A$ for the
+six-cycle, one point of each set for the eight-cycle, and
+two points of $A$ and one point of $B$ for the ten-cycle.
+Assign the four requests involving $B$ first.
+
+If $|A\cap B|\leq1$, construct the four-cycle and six-cycle
+using five points of $A$. The two remaining cycles use two
+different points of $B\setminus A$ and three further points
+of $A$.
+
+Thus (7)--(8) give allowances of $3.5|P|$ for internal
+edges of $P$, and $2|P|+2|W|$ for cross edges.
+By (S1), the per-vertex bounds on $W$ and $P$ are respectively
+\[
+ 8+\eta+3+2=13+\eta,\qquad
+ 7+3.5+2=12.5.
+\]
+The $V$ contribution is at most 13 by Lemma~\ref{lem:max}.
+This proves (9) for $k=4$.
+
+\subsection{The case $k=3$}
+
+Here $s=9$.
+
+\paragraph{The four-cycle is unavailable.}
+Let
+\[
+ U=\{q_x\geq3\},\qquad V=\{q_x\geq5\}.
+\]
+Use Lemma~\ref{lem:finite}(1) and
+Lemma~\ref{lem:bipcount}(1).
+
+To exclude a three-vertex path from $V$ to $U$, let $A,B$
+be its endpoint sets, of sizes at least five and three.
+If their intersection is empty, construct the four-cycle
+using two elements of $B$, the six-cycle using three of $A$,
+and the eight-cycle using one of each. If the intersection
+has size one, use its element for the four-cycle, three
+remaining elements of $A$ for the six-cycle, and one remaining
+element of each set for the eight-cycle. If the intersection
+has size at least two, use one common point for the four-cycle,
+a second common point and one element of $A$ for the six-cycle,
+and one further element of each set for the eight-cycle.
+
+By (S2) and (7)--(8), the contributions on $W$ and $P$ are
+at most
+\[
+ 5+\eta+2+1=8+\eta,\qquad
+ 4+2.5+1=7.5.
+\]
+The maximum contribution on $V$ is eight.
+
+\paragraph{The four-cycle is available and the six-cycle is not.}
+If all $q_x\leq2$, (S2) suffices. Otherwise fix a three-element
+subset of one of the sets $A_x$.
+
+Put $U=\{q_x\geq2\}$ and $V=\{q_x\geq4\}$.
+Lemma~\ref{lem:finite}(2) excludes the relevant eight-edge
+paths, and Lemma~\ref{lem:bipcount}(2) applies.
+
+For a three-vertex path with endpoint sets $A,B$ of sizes at
+least four and two, if $B\setminus A\ne\varnothing$, use
+three points of $A$ for the six-cycle and the remaining point
+of $A$ and one of $B\setminus A$ for the eight-cycle.
+Otherwise the six-cycle and eight-cycle each use one different
+element of $B$ and one further element of $A$.
+This excludes a three-vertex path from $V$ to $U$.
+
+Every component of $G[P]$ containing a vertex with exceptional
+degree three contains no seven-edge path. Indeed, a shortest
+path from that vertex to a seven-edge path, followed by its
+longer remaining segment, gives a four-edge path starting
+at that vertex, contrary to Lemma~\ref{lem:322}.
+Such components have at most three edges per vertex.
+The other components have at most $3.5$ edges per vertex.
+
+The contributions on $W$ and on the two kinds of components
+of $P$ are therefore bounded by
+\[
+ 5+\eta+1+2,\qquad 3+3+2,\qquad 2+3.5+2,
+\]
+respectively. All are at most $8+\eta$. Moreover, $q_x\leq6$
+since seven exceptional points suffice for the six-cycle and
+eight-cycle when the four-cycle is available.
+
+\paragraph{Both the four-cycle and the six-cycle are available.}
+Here $q_x\leq3$. No two vertices of $U=\{q_x\geq2\}$ have
+a common neighbor in $R$, since the corresponding repeatable
+paths of half-length two would yield an eight-cycle.
+Thus
+\[
+ e(G[U])\leq |U|/2,\qquad e(U,W)\leq |W|.
+\]
+Use (S1) on $W$. The per-vertex contribution there is at most
+$6+\eta+1+1=8+\eta$.
+
+This proves (9) in all cases for $k=3$.
+
+\subsection{The case $k=2$}
+
+If $G$ has no six-cycle, then $q_x\leq2$. Write
+\[
+ X=\{q_x=2\},\quad Y=\{q_x=1\},\quad Z=\{q_x=0\}.
+\]
+An edge between $X$ and $X\cup Y$ gives a repeatable
+three-edge path with distinct endpoints in $S$, and two
+realizations give a six-cycle. Hence $N_{G[R]}(X)\subseteq Z$,
+and (S4) gives
+\[
+ e(G[R])+\sum_{x\in R}q_x\leq(4+\eta)|R|.
+\]
+
+Otherwise $G[R]$ is $C_4$-free. Put $V_i=\{q_x=i\}$ and
+$U=V_3\cup V_4$. No vertex has two neighbors in $U$.
+Indeed, for their two exceptional sets $A,B$, if
+$|A\cap B|\geq2$ use one common point for the four-cycle
+and another common point and an additional point for the
+six-cycle. If $|A\cap B|\leq1$, use two points of
+$B\setminus A$ and three points of $A$.
+
+A vertex $x\in V_3$ has at most one neighbor in $V_2\cup U$.
+For any such neighbor $y$, the existence of a point
+$b\in A_y\setminus A_x$ would give a six-cycle using $b$
+and one point of $A_x$, leaving two points of $A_x$ for
+the four-cycle. Thus $A_y\subseteq A_x$. Two such neighbors
+would have a common exceptional point, giving a four-cycle
+through $x$. Two unused points of $A_x$, one belonging to
+one of the neighbor sets, give a six-cycle by the repeated
+three-edge path construction.
+
+By Lemma~\ref{lem:max}, a vertex of $V_4$ has no neighbor
+of positive exceptional degree. The edges incident with $U$
+therefore number at most
+\[
+ |V_0|+|V_1|+|V_3|.
+\]
+Using (S3) on $R\setminus U$ proves (9) for $k=2$.
+
+Finally, substitute (9) into (2) and let $\eps,\eta$ tend to
+zero. This proves Theorem~\ref{thm:conditional}, subject to the
+stated short-cycle and finite selection assertions.
+
+\section{Proposed proof of the short-cycle estimates}
+\label{sec:expansion}
+
+This section records the structural argument supporting (S1)
+and (S2). The verification notes identify the points for which
+a complete independent check is still needed.
+
+\subsection{A hereditary bound on small subgraphs}
+
+\begin{lemma}\label{lem:local}
+Suppose $k\geq3$ and $B$ contains no $k$ consecutive even
+cycle lengths. If $|B|\geq2k+1$, then
+\[
+ e(B)\leq(2k-1)(|B|-2).
+ \tag{10}
+\]
+In particular, $e(B)\leq(2k-1)|B|$ for every order.
+\end{lemma}
+
+\begin{proof}
+The bound at order $2k+1$ follows from the complete graph
+bound. Choose a counterexample of minimum order. Its minimum
+degree is at least $2k$. If it has a separation of order at
+most two, enlarge the separator to order two if necessary.
+Both sides including the separator have order at least $2k+1$.
+Applying induction to both sides and adding gives (10).
+
+The graph is therefore 3-connected. In the bipartite case
+apply Liu and Ma \cite{LM}. Otherwise apply Lin, Wang and Zhou
+\cite{LWZ} with parameter $2k$. The complete graph exception
+has order $2k+1$, already treated. The resulting $2k$ consecutive
+cycle lengths include $k$ consecutive even lengths.
+\end{proof}
+
+\subsection{Density extraction}
+
+Let $H$ be a counterexample to (S1) or (S2). Write $d_0=2k-1$
+in the former case and $d_0=5$ in the latter case.
+Choose $a>0$ sufficiently small in terms of $k,\eta$, and take
+a nonempty induced subgraph $J$ maximizing
+\[
+ \frac{e(J)}{|J|^{1+a/t}}.
+\]
+Put $m=|J|$ and $d=e(J)/m$. Then
+\[
+ d>2k+\eta/2\quad\text{for (S1)},\qquad
+ d>5+\eta/2\quad\text{for (S2)}.
+ \tag{11}
+\]
+In both cases $m>L$ by Lemma~\ref{lem:local}.
+
+Write $e_*(A)$ for the number of edges of $J$ incident with $A$
+and $N(A)$ for the external neighborhood. Maximality gives
+\[
+ e_*(A)\geq dm\left[1-(1-|A|/m)^{1+a/t}\right]>d|A|
+ \tag{12}
+\]
+for every nonempty proper subset $A$.
+
+If $|A|\leq m/2$ and $|N(A)|<|A|/2$, applying maximality
+to $A\cup N(A)$ gives
+\[
+ d|A|<d(|A|+|N(A)|)(3/4)^{a/t}.
+\]
+Consequently, for some $c=c(k,\eta)>0$,
+\[
+ |N(A)|\geq c|A|/t\qquad(0<|A|\leq m/2).
+ \tag{13}
+\]
+
+A graph satisfying (13) has the following useful properties.
+After deleting $p$ vertices, each component has diameter
+$O(pt+t^2)$. Also, provided $pt=o(m)$, one component contains
+all but $O(pt)$ vertices. For the diameter assertion, grow a
+breadth-first search ball until it has more than $2pt/c$
+vertices and subsequently use multiplicative growth by
+$1+c/(2t)$. For the second assertion apply (13) to a union
+of small components.
+
+The graph $J$ is 3-connected in the proposed proof of (S2).
+Indeed $\delta(J)\geq6$, and a separation of order at most two
+would have a smaller side $A$ of order $O(t)$ by (13).
+Including its two boundary vertices gives a graph of order
+at least seven. Equation (10) bounds its edge count by
+$5|A|$, contrary to (12).
+
+\subsection{Pruning for (S1)}
+
+Given a forbidden set $D$ of polylogarithmic order, start with
+$J-D$. Repeatedly delete any nonempty set $A$ of at most half
+the current order satisfying one of the following conditions.
+\begin{enumerate}
+\item Its external neighborhood in the current graph has size
+at most one.
+\item Its external neighborhood has size less than
+$c|A|/(2t)$.
+\end{enumerate}
+
+Let $U$ be the set removed by these operations. For deletions
+of the second kind collect their external neighborhoods into
+a set $B$. Deletions of the first kind send at most $|U|$ edges
+in total to the subsequent graph. Thus
+\[
+ |B|\leq c|U|/(2t),\qquad
+ d|U|<e_*(U)\leq d_0(|U|+|D|+|B|)+|U|.
+ \tag{14}
+\]
+
+The bound applies up to the first time $|U|$ exceeds a sufficiently
+large constant times $|D|+1$. By (13) a single step can increase
+the current size by at most a factor $O(t)$ times the already
+deleted size plus one. Hence all sets involved at the first
+crossing still have order below $L$, as required for (10).
+Since $d>d_0+1+\eta/2$, (14) gives a contradiction.
+
+We obtain a 2-connected graph $F$ with
+\[
+ |J-F|=O_{k,\eta}(|D|+1),\qquad
+ |N_F(A)|\geq\frac{c|A|}{2t}\quad
+ (0<|A|\leq |F|/2).
+ \tag{15}
+\]
+
+\subsection{The proposed refinement for (S2)}
+\label{subsec:peripheral}
+
+In this case we cannot afford the last $|U|$ in (14).
+Initially perform only deletions of the second kind.
+The same argument gives a connected expanding graph $F$,
+with $D'=V(J)\setminus V(F)$ of size $O(|D|+1)$.
+
+The following is the proposed replacement for the
+2-connectivity part of the preceding pruning argument.
+
+\begin{candidate}\label{cand:central}
+Under the hypotheses of (S2), $F$ has a 2-connected block
+containing all but a polylogarithmic number of vertices.
+This block retains vertex expansion of order $\Omega(1/t)$.
+\end{candidate}
+
+\begin{proof}[Proposed proof]
+Every cut vertex of $F$ separates off at most $O(t)$ vertices
+outside its largest component, by expansion. Choose a central
+block $B$ in the block-cutvertex tree so that each component
+$A$ of $F-V(B)$ has a unique attachment $b\in B$ and
+$|A|=O(t)$. Such a choice can be made by orienting towards
+the component containing more than half the vertices whenever
+there is one.
+
+Mark vertices with at least three neighbors in $D'$. There
+are at most $2\binom{|D'|}{3}$ such vertices, since $J$ is
+$K_{3,3}$-free.
+
+In the $C_4$-free case, also mark every vertex with two
+neighbors in $D'$. There are at most $\binom{|D'|}{2}$ of them.
+
+In the $C_6$-free case, for every distinct pair $p,q\in D'$
+for which a path $pxyq$ with $x,y\in F$ exists, mark the
+internal vertices of one such path.
+
+Consider an unmarked peripheral component $A$. In the
+$C_4$-free case $\delta(F[A])\geq4$. In the $C_6$-free case
+$\delta(F[A])\geq3$. Moreover, no two vertices of degree
+three in $F[A]$ are adjacent. Otherwise they each have two
+neighbors in $D'$ and one obtains a three-edge path between
+distinct $p,q\in D'$ internally disjoint from the marked
+one, yielding a six-cycle.
+
+The 3-connectivity of $J$ implies that $A$ has attachments
+to at least two distinct points of $D'$, through distinct
+vertices of $A$. If $F[A]$ is 2-connected, apply
+GLMX \cite[Theorem~5]{GLMX} to the two attachment vertices.
+This yields two paths between the same $p,q\in D'$ of lengths
+differing by two and with internal vertices in $A$.
+
+Suppose $F[A]$ has an end-block $B_1$ with cut vertex $z$.
+There must be an edge from $B_1-z$ to $D'$, since otherwise
+deleting $b,z$ would disconnect $J$. The same conclusion
+holds for every end-block. Choose an end-block and an attachment
+$p$ in its interior so that a different attachment $q$ is
+accessible through the remaining side of its cut vertex.
+If the attachments in two different end-blocks coincide,
+use a distinct attachment elsewhere, reversing the choice
+of end-block if necessary.
+
+Apply GLMX Theorem~5 to the interior attachment vertex and
+the cut vertex of the chosen end-block. Append a fixed path
+from the cut vertex to $q$ through the other side. Again this
+gives a pair of paths of lengths $a,a+2$, with $a=O(t)$,
+internally contained in $A$.
+
+Two different peripheral components giving the same triple
+$(p,q,a)$ yield cycles of lengths
+\[
+ 2a,\qquad 2a+2,\qquad 2a+4
+\]
+by combining the two choices in the two components.
+This contradicts the absence of a short 3-interval.
+There are therefore only $O(|D'|^2t)$ unmarked peripheral
+components. The number of marked components is also
+polylogarithmic.
+
+The total order outside $B$ is polylogarithmic. For a set
+of vertices of $B$, add all peripheral components attached
+to those vertices before applying expansion in $F$. This
+gives expansion in $B$, with a possible constant-factor
+loss for sets near half the order.
+\end{proof}
+
+\review{The prescribed-endpoint argument in the non-2-connected
+peripheral case should be checked as a separate rooted-block
+lemma, including the choice of distinct exterior attachments
+and the case of attachments at cut vertices. The inheritance
+of expansion by the central block also needs explicit constants
+compatible with repeated use.}
+
+\subsection{Short disjoint connecting paths}
+
+We record a useful quantitative consequence of Menger's theorem.
+
+\begin{lemma}\label{lem:shortmenger}
+Suppose there are $h$ vertex-disjoint paths between two vertex
+sets in a graph, and every component after deletion of at most
+$h-1$ vertices has diameter at most $M$. Then there are $h$
+such disjoint paths of total length $O_h((M+1)^h)$.
+\end{lemma}
+
+\begin{proof}
+Select a shortest path. For every vertex on the selected path
+choose a shortest path avoiding that vertex. Continue branching
+on the selected vertices until $h-1$ vertices have been excluded.
+Each branch admits a path, by the original disjointness assumption.
+The union of the paths has order $O_h((M+1)^h)$ and cannot
+be separated by fewer than $h$ vertices. Menger's theorem
+applied to the union proves the assertion.
+\end{proof}
+
+The analogous fan version, with one common starting vertex,
+follows by excluding that starting vertex from the admissible
+separators.
+
+\subsection{A path with two possible lengths}
+
+The next proposed construction is the main structural step.
+We seek two paths with the same endpoints and lengths differing
+by two, together with two large disjoint shallow trees attached
+to their endpoints. These trees allow the construction to
+be connected to previously chosen paths.
+
+\begin{candidate}\label{cand:switch}
+In the expanding graph obtained above, avoiding a prescribed
+polylogarithmic forbidden set, there are two paths of lengths
+differing by two, of total length $O(t^6)$, whose endpoints
+are the roots of two disjoint trees of order at least $t^{30}$
+and depth $O(t^2)$. The internal vertices of the two paths
+avoid both trees.
+\end{candidate}
+
+\begin{proof}[Proposed construction]
+Using successive applications of the pruning operation, select
+$t^7$ disjoint breadth-first search trees of order
+$\lceil t^{30}\rceil$ and depth $O(t^2)$. Avoid their union
+and take a further expanding 2-connected core $F$.
+
+At least $t^3$ of these trees can be joined to distinct
+vertices of $F$ by mutually disjoint short paths. Indeed,
+the unused trees have total order $\Omega(t^{37})$, while
+the trees and paths used in earlier connections occupy
+$O(t^{33})$ vertices. Expansion in the initial core gives a
+short path from the unused trees to $F$ avoiding the used
+vertices. Truncate it after its last departure from an unused
+tree and at its first entry into $F$.
+
+Write $T$ for the resulting set of terminals in $F$.
+Mark $T$ and all vertices of degree less than four in $F$.
+The latter set is polylogarithmic, since
+$\delta(J)\geq2k+1$ in (S1), and a vertex with fewer than
+four surviving neighbors has at least $k+1$ neighbors in
+the deleted set. Use the absence of $K_{k+1,k+1}$.
+In (S2) the analogous estimate follows from the absence of
+$K_{3,3}$.
+
+Every small component of a 2-cut in $F$ has order $O(t)$.
+Suppose such a component $A$, with cut vertices $x,y$,
+contains no marked vertex. Then
+$F[A\cup\{x,y\}]+xy$ is 2-connected and its internal vertices
+have degree at least four. GLMX Theorem~5 supplies two
+$x,y$-paths of lengths differing by two internally in $A$.
+On the other side, 2-connectivity supplies two disjoint paths
+from $x,y$ to distinct terminals. Lemma~\ref{lem:shortmenger}
+bounds their lengths. Concatenating gives the desired paths.
+
+We may now assume every small component of a 2-cut contains
+a marked vertex. The union of all these components is
+polylogarithmic. To see this, fix a marked vertex $z$.
+For each pair of distinct terminals $p,q$, select a short
+fan from $z$ to $p,q$. A small component containing $z$
+has two terminals outside it and its boundary, since
+$|T|\geq t^3$. Its two cut vertices must meet the two
+respective fan paths. Thus, for a fixed terminal pair,
+there are $O(t^8)$ choices of the cut pair. Summing over
+terminal pairs and marked vertices gives the assertion.
+
+Join all marked vertices, terminals, and the vertices of
+these small components into a connected subgraph $P$ using
+short paths. Enlarge $P$ to at least $t^4$ vertices if
+necessary. The order of $P$ remains polylogarithmic.
+
+For every set $Q$ the absence of $K_{k+1,k+1}$ implies
+\[
+ e(Q,V(J)\setminus Q)
+ \leq km+O_k(|Q|^{k+1}).
+ \tag{16}
+\]
+In the special case (S2), $k=3$ in this inequality.
+Consequently $F-P$ has more than $(2+\gamma)m$ edges for a
+constant $\gamma>0$ depending on the original density margin,
+provided $L$ dominates the relevant polynomial in $t$.
+
+A maximum bipartite subgraph of $F-P$ therefore has more
+than $(1+\gamma/2)m$ edges. The standard breadth-first
+search argument in a density-minimal subgraph gives an even
+cycle $C_0$ of length $O(t)$.
+
+The large component $F_0$ of $F-C_0$ contains $P$.
+Among even cycles avoiding $F_0$, choose $C$ maximizing the
+order of the component containing $F_0$ after deletion of $C$.
+We have $|C|=O(t^2)$.
+
+The nonseparating-cycle argument of GLMX
+\cite[Lemma~7]{GLMX} now applies locally. Every component
+of $F-C$ has at least three attachments to $C$. A smaller
+component with at most two attachments would be one of the
+previously protected small components. If the large component
+had at most two attachments, a remaining vertex of $C$ would
+lie in a protected small component.
+
+The usual three-branch tree argument therefore implies that
+$F-C$ is connected. For $|C|\geq6$, maximality also implies
+that $C$ has at most one chord, whose endpoints split it into
+two even arcs. All vertices of $C$ have degree at least four
+in $F$ and hence have a neighbor outside $C$. This last
+assertion also holds when $C$ is a four-cycle.
+
+Write $|C|=2a$. Form an auxiliary graph on $V(C)$ by joining
+two vertices at cyclic distance $a-1$. It is a single cycle
+when $a$ is even and the union of two odd cycles when $a$ is
+odd.
+
+There are three disjoint paths from $C$ to $T$. Otherwise
+a separator of size at most two would put a vertex of $C$
+in a protected small component, since $T$ is larger than
+every such component.
+
+For two adjacent vertices of the auxiliary graph, suppose
+that they cannot be joined to distinct terminals by disjoint
+paths internally outside $C$. Menger's theorem gives a common
+mandatory vertex of their paths to $T$ through $F-C$.
+This relation is transitive. If $u,v$ have a common mandatory
+vertex $z$ and $v,w$ have one at $z'$, inspect their order
+on a $v,T$-path. When $z$ precedes $z'$, every $u,T$-path
+must also pass through $z'$, by splicing paths. The reverse
+order is symmetric.
+
+If no auxiliary edge admits the required disjoint paths,
+each auxiliary component contributes at most one disjoint
+path to $T$. This contradicts the existence of three such
+paths.
+
+Choose a suitable auxiliary edge and the two disjoint
+connections to terminals. Their lengths can be bounded
+by $O(t^6)$ using (17) and Lemma~\ref{lem:shortmenger},
+with the vertices of $C$ excluded except for the two selected
+endpoints. The two arcs on $C$ have lengths differing by two.
+Appending the previously reserved trees completes the construction.
+\end{proof}
+
+\review{The construction needs a full quantitative verification
+of the successive pruning calls. In particular, when working
+with (S2), the loss in Candidate Lemma~\ref{cand:central}
+is polynomial in the size of the deleted set. The exponent
+must be tracked without repeatedly raising it through a
+nonconstant number of calls. One proposed implementation
+uses only expansion pruning to grow the shallow trees and
+extracts the central block once after all the trees have
+been reserved. The short fan argument and the local application
+of the nonseparating-cycle lemma should also be checked
+with all forbidden sets explicitly specified.}
+
+\subsection{Concatenation and parity}
+
+Assume Candidate Lemma~\ref{cand:switch}. Construct $k-1$
+disjoint structures in succession. Join the two current
+terminal trees to the two trees of a fresh structure by a
+shortest path between the two unions, avoiding the internal
+vertices of all the constructed paths.
+
+The forbidden internal vertices number $O_k(t^6)$.
+The available tree sets have order at least $t^{30}$.
+Expansion gives a path of length $O_k(t^2)$. The shortest
+choice avoids the other trees internally. Use the unique
+paths in the two trees it meets, and retain the two untouched
+trees as the new terminal trees.
+
+After $k-1$ steps we have paths with the same endpoints of
+lengths
+\[
+ a,a+2,\ldots,a+2(k-1).
+\]
+It remains to close them with the appropriate parity.
+
+Obtain a further expanding 2-connected core avoiding the
+constructed structure. If this core is nonbipartite, a BFS
+tree gives a short odd cycle. Reserve large trees and terminal
+connections as above. Two disjoint paths from the odd cycle
+to distinct terminals give a further structure whose two
+choices have opposite parity. Concatenate it with the existing
+structure and close through the remaining trees. Select the
+parity giving even cycles.
+
+If the further core is bipartite, repeat the construction
+inside that core. Subsequent applications of the pruning
+argument can be required to avoid its complement in $J$.
+All the closed cycles are then even.
+
+For a fixed number of successful structural steps the resulting
+lengths are polylogarithmic. Taking $C(k)$ sufficiently large
+would contradict the hypothesis of Candidate
+Lemma~\ref{cand:short}.
+
+\review{The parity step requires the odd cycle to be chosen
+in the core remaining after the terminal trees have been
+reserved. If that particular remaining core is bipartite,
+the restart must occur inside it. The complete bookkeeping
+for this restart is part of the outstanding verification
+of Candidate Lemma~\ref{cand:switch}.}
+
+\section{The weighted short-pair argument}\label{sec:two}
+
+We record separately the proposed proof of Candidate
+Lemma~\ref{cand:two}. It avoids the repeated concatenation
+needed for general $k$.
+
+Give every vertex weight two in (S3). In (S4) give the vertices
+of $X,Y,Z$ weights $2,3,4$, respectively. Write $w(A)$ for
+the total weight of a set.
+
+In a counterexample choose an induced subgraph $J$ maximizing
+\[
+ \frac{e(J)}{w(J)^{1+a/t}}.
+\]
+For sufficiently small $a$ the resulting weighted density
+$d=e(J)/w(J)$ is greater than $1+\gamma$ for some fixed
+$\gamma>0$. As in (12)--(13), every nonempty proper subset
+satisfies
+\[
+ e_*(A)>dw(A),
+ \qquad
+ w(N(A))\geq c w(A)/t\quad\text{if }w(A)\leq w(J)/2.
+ \tag{17}
+\]
+In particular each vertex has degree strictly greater than
+its weight.
+
+\subsection{Small separators}
+
+GLMX Theorem~6 states that every 3-connected graph of order
+at least six contains two consecutive even cycle lengths.
+Consequently any bipartite or $C_4$-free graph $B$ without
+such a pair satisfies
+\[
+ e(B)\leq 2(|B|-2)
+ \tag{18}
+\]
+for $|B|\geq3$ in the bipartite case and $|B|\geq4$ in the
+$C_4$-free case. Induct on the order, deleting vertices of
+degree at most two and otherwise splitting at a separator
+of size at most two. The small orders are checked directly.
+
+By (17), a separator of size at most two in $J$ has a side
+$A$ of order $O(t)$. Extend the boundary to a two-element set
+$B$ if necessary. The induced graph on $A\cup B$ has no pair
+of consecutive even lengths, since its order is below $L$.
+For (S3), (18) gives an immediate contradiction.
+
+For (S4), put
+\[
+ x=|A\cap X|,\qquad y=|A\cap Y|,\qquad
+ z=|A\cap Z|,\qquad h=y+z.
+\]
+By GLMX Theorem~3 and the integral weights,
+\[
+ 2x+3y+4z+1\leq e_*(A)
+ \leq\tfrac52(x+y+z+1).
+\]
+Hence $x\geq y+3z-3$.
+
+All vertices of $A\cap X$ have at least three neighbors in
+$(A\cap Z)\cup B$. Apply the bipartite estimate (18) to these
+edges to obtain $3x\leq2(x+z)$, and therefore
+\[
+ y+3z-3\leq x\leq2z,\qquad h\leq3.
+ \tag{19}
+\]
+
+If $h=3$, equality holds throughout the density estimate and
+$x=2z$. The equality structure in GLMX Theorem~3 gives a
+connected graph with all blocks isomorphic to $K_5$.
+For $z\geq1$, the number of blocks is $1+z/2$, less than
+the size $2z$ of the independent set $A\cap X$. For $z=0$,
+the graph is $K_5$, and the edge within $B$ does not count
+towards $e_*(A)$.
+
+If $h\leq2$ and $z\leq1$, then
+\[
+ e_*(A)\leq3x+2h+\binom h2\leq2x+3y+4z.
+\]
+Finally, if $h=z=2$, (19) implies $x\geq3$. Three vertices
+from $A\cap X$ have neighborhoods of size at least three in
+a common set of at most four vertices. Their pairwise
+intersections have distinct representatives, giving a six-cycle.
+
+Thus the proposed weighted extremal subgraph is 3-connected.
+
+\subsection{The bipartite case}
+
+A graph with more than $(1+\gamma)m$ edges contains a cycle
+of length $O_\gamma(\log m)$. One proof is to pass to an
+inclusion-minimal graph of that density and observe that a
+cycle-free BFS ball must grow by a factor greater than
+$1+\gamma$.
+
+A maximum bipartite subgraph of $J$ therefore supplies a short
+even cycle $C_0$. Let $F_0$ be the large component of $J-C_0$.
+Use GLMX Lemma~7 to choose an even cycle $C$ avoiding $F_0$
+such that $F=J-C$ is connected and $C$ has at most one chord
+when $|C|\geq6$. The expansion estimate gives $|C|=O(t^2)$.
+
+If $J$ is bipartite then $C$ is chordless. Every vertex of
+$C$ has a neighbor in $F$. Choose two vertices at cyclic
+distance $|C|/2-1$. A path through $F$ between them has the
+same parity as either arc of $C$. Closing it along the two
+arcs gives two even cycles whose lengths differ by two.
+Their lengths are polylogarithmic by the diameter estimate.
+
+This proves the bipartite estimate, subject to the preceding
+quantitative choices.
+
+\subsection{The $C_4$-free case}
+
+Here $|C|\geq6$. Write $|C|=2a$ and consider the auxiliary
+graph of pairs at cyclic distance $a-1$.
+
+If $a$ is odd, the auxiliary graph consists of two odd
+cycles. The possible chord has both endpoints in the same
+one. Every vertex of the other auxiliary cycle has a neighbor
+in $F$. Color those chosen neighbors by their depth parity
+in a BFS tree of $F$. An auxiliary edge has equal colors at
+its two chosen neighbors. It gives an even external path,
+and hence the desired pair.
+
+Suppose $a$ is even and $F$ is nonbipartite. Choose a short
+odd cycle $D$ in $F$. The auxiliary graph is a cycle. Delete
+from it the at most two vertices of $C$ without external
+neighbors. The remaining graph has at most two components,
+including possible isolated vertices.
+
+As in Candidate Lemma~\ref{cand:switch}, a failure to connect
+two adjacent remaining vertices to different vertices of $D$
+by disjoint external paths implies that they have a common
+mandatory vertex. Transitivity and three disjoint $C,D$-paths
+give a contradiction. The two arcs of $D$ provide the required
+choice of parity, and Lemma~\ref{lem:shortmenger} bounds the
+lengths.
+
+Thus in the absence of a short pair, $F$ must be bipartite.
+
+To control vertices of large degree, let
+\[
+ K=\{v\in V(J):d_J(v)\geq m/t^6\}.
+\]
+Since $J$ is $C_4$-free, distinct vertices have at most one
+common neighbor. Hence
+\[
+ |K|=O(t^6),\qquad e_*(K)\leq m+O(t^{12}).
+\]
+The bipartite graph $J-(K\cup V(C))$ still has more than
+$(1+\gamma')m$ edges for some $\gamma'>0$.
+Choose another short even cycle there and repeat the
+nonseparating-cycle construction. The large component after
+the initial short cycle is removed contains every vertex of
+$K$, so the resulting nonseparating cycle $C'$ avoids $K$.
+
+The graph $J-C'$ is bipartite by the preceding argument and
+\[
+ e_*(V(C'))=O(t^2)m/t^6=o(m).
+\]
+Applying the bipartite estimate with a smaller density margin
+gives a contradiction.
+
+\subsection{The weighted $C_6$-free case}
+
+If $J$ is $C_4$-free, apply the preceding case. Otherwise fix
+a four-cycle $C$.
+
+If any component of $J-C$ is nonbipartite, choose a short
+odd cycle in it. Three disjoint paths from $C$ to that odd
+cycle have two adjacent endpoints on $C$. Using the appropriate
+arc of the odd cycle produces two even cycles with lengths
+differing by two.
+
+Consequently every component of $J-C$ is bipartite. By
+3-connectivity, each component has neighbors at three or
+more vertices of $C$. The neighbors of adjacent attachment
+vertices must have the same bipartite color within that component.
+Otherwise a path of odd length between the two neighbors,
+together with the arcs of lengths one and three on $C$, gives
+a short pair.
+
+The attachment vertices induce a connected subgraph of the
+four-cycle. Thus all attachments within each component have
+the same color. Orient the bipartitions consistently and put
+the four vertices of $C$ on the opposite side. Deleting at
+most six edges within $V(C)$ now gives a bipartite graph of
+density greater than $2+\gamma''$ for some $\gamma''>0$,
+a contradiction to the bipartite case of (S3).
+
+\review{The weighted proof should be checked as a standalone
+lemma with a fixed hierarchy of density margins. In particular,
+the passage to the second nonseparating cycle must retain the
+large-degree vertices in the protected component, and the
+two-terminal separation argument must allow isolated vertices
+of the auxiliary graph after deletion of the chord endpoints.}
+
+\section{Remaining verification}
+
+The lower bound in Proposition~\ref{prop:lower} is unconditional.
+The selection and counting argument gives the proposed leading
+coefficient conditional on the short-cycle estimates and the
+finite checks.
+
+The principal remaining task is to establish the structural
+construction in Candidate Lemma~\ref{cand:switch} with explicit
+bounds on every intermediate forbidden set. For the improved
+three-cycle estimate, Candidate Lemma~\ref{cand:central} requires
+a separate audit of its rooted end-block argument. The treatment
+of two cycles should be verified independently of the general
+construction.
+
+No claim of a complete proof of Conjecture~\ref{conj:asymptotic}
+is made in this draft.
+
+\appendix
+
+\section{Finite selection verification}\label{app:finite}
+
+For the three assertions of Lemma~\ref{lem:finite}, one may
+restrict each set to the minimum allowed size. Two families
+are identified if they differ only by a permutation of their
+ground set.
+
+Represent every element by its nonempty incidence mask on the
+ordered family of sets. A family up to relabeling is uniquely
+specified by a multiset of masks with the prescribed row sums.
+
+For exceptional vertices $u,v$, let
+\[
+ D_{uv}=\{1+|i-j|:u\in B_i,\ v\in B_j\}.
+\]
+For the additional set in assertion (2), include 1 in $D_{uv}$
+when both vertices belong to that set. No other connection
+to the additional set is assumed.
+
+For each desired half-length $j$ enumerate all possible subsets
+of exceptional vertices supporting a cycle of that half-length.
+A single vertex $u$ is admissible when $j\in D_{uu}$. A cyclic
+ordering of distinct vertices $u_1,\ldots,u_p$, with $p\geq2$,
+is admissible when
+\[
+ j\in D_{u_1u_2}+D_{u_2u_3}+\cdots+D_{u_pu_1},
+\]
+where the addition is sumset addition.
+
+The final step is to select pairwise disjoint admissible sets,
+one for each requested half-length.
+
+The following table records the counts obtained by the finite
+enumerations used in developing this draft. Two independently
+implemented enumeration procedures returned the same counts.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Set sizes & Families & Unresolved at size two & Failures\\
+\midrule
+$3,3,3,3$ & 862 & 4 & 0\\
+$2,2,2,2,2$ and extra $3$ & 52,828 & 218 & 0\\
+$4,4,4,4,4$ & 507,549 & 125 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The middle column counts the families for which the selection
+cannot be completed using only cycles occupying at most two
+exceptional vertices each.
+
+The following reference implementation specifies the complete
+enumeration. It prioritizes transparency over runtime.
+The original computations used equivalent bit-mask optimizations.
+
+\begin{lstlisting}
+from itertools import permutations
+
+def families(sizes):
+    """One representative of each incidence pattern."""
+    def generate(rows, groups, n):
+        if len(rows) == len(sizes):
+            yield tuple(rows)
+            return
+
+        target = sizes[len(rows)]
+
+        def choose(i, remaining, row, newgroups):
+            if i == len(groups):
+                fresh = tuple(range(n, n + remaining))
+                nextgroups = newgroups + ([fresh] if fresh else [])
+                yield from generate(
+                    rows + [frozenset(row + fresh)],
+                    nextgroups, n + remaining
+                )
+                return
+
+            group = groups[i]
+            for j in range(min(len(group), remaining) + 1):
+                taken = group[:j]
+                rest = group[j:]
+                split = [g for g in (taken, rest) if g]
+                yield from choose(
+                    i + 1, remaining - j,
+                    row + taken, newgroups + split
+                )
+
+        yield from choose(0, target, (), [])
+
+    yield from generate([], [], 0)
+
+
+def options_for_family(rows, lengths, extra):
+    if extra:
+        pathsets = rows[:-1]
+        special = rows[-1]
+    else:
+        pathsets = rows
+        special = frozenset()
+
+    vertices = sorted(set().union(*rows))
+    D = {}
+
+    for u in vertices:
+        for v in vertices:
+            D[u, v] = {
+                1 + abs(i - j)
+                for i, A in enumerate(pathsets) if u in A
+                for j, B in enumerate(pathsets) if v in B
+            }
+            if u in special and v in special:
+                D[u, v].add(1)
+
+    options = {j: set() for j in lengths}
+
+    for j in lengths:
+        for u in vertices:
+            if j in D[u, u]:
+                options[j].add(frozenset([u]))
+
+    def extend(p):
+        for cycle in permutations(vertices, p):
+            # Rotation and reversal symmetry.
+            if cycle[0] != min(cycle):
+                continue
+            if p >= 3 and cycle[1] > cycle[-1]:
+                continue
+
+            sums = {0}
+            for i, u in enumerate(cycle):
+                v = cycle[(i + 1) % p]
+                sums = {
+                    x + y for x in sums for y in D[u, v]
+                    if x + y <= max(lengths)
+                }
+                if not sums:
+                    break
+
+            for j in sums.intersection(lengths):
+                options[j].add(frozenset(cycle))
+
+    def pack():
+        order = sorted(lengths, key=lambda j: len(options[j]))
+
+        def search(i, used):
+            if i == len(order):
+                return True
+            j = order[i]
+            return any(
+                search(i + 1, used | A)
+                for A in options[j] if A.isdisjoint(used)
+            )
+
+        return search(0, frozenset())
+
+    extend(2)
+    if pack():
+        return True, True
+
+    for p in range(3, max(lengths) + 1):
+        extend(p)
+        if pack():
+            return False, True
+
+    return False, False
+
+
+def verify(sizes, lengths, extra=False):
+    total = 0
+    unresolved = 0
+    failures = 0
+    for rows in families(sizes):
+        total += 1
+        small, full = options_for_family(rows, lengths, extra)
+        if not small:
+            unresolved += 1
+        if not full:
+            failures += 1
+            print("Counterexample", rows)
+    return total, unresolved, failures
+
+
+assert verify((3, 3, 3, 3), (2, 3, 4)) == (862, 4, 0)
+assert verify((2, 2, 2, 2, 2, 3), (3, 4), True) == (
+    52828, 218, 0
+)
+assert verify((4, 4, 4, 4, 4), (2, 3, 4, 5)) == (
+    507549, 125, 0
+)
+\end{lstlisting}
+
+The recursion in \texttt{families} maintains the equivalence
+classes of elements with identical incidence patterns on the
+rows selected so far. A new row is determined, up to relabeling,
+by the number of elements taken from each current class and
+the number of new elements introduced. Splitting each class
+into its selected and unselected portions preserves this
+invariant. This proves exhaustiveness by induction on the
+number of rows.
+
+\review{The displayed Python program is a reference transcription
+of the finite verification logic. The counts above were obtained
+using optimized implementations. The displayed transcription
+should be executed independently before it is used as a
+computer-assisted proof certificate.}
+
+\begin{thebibliography}{99}
+
+\bibitem{CLWWY}
+Y.~Chen, H.~Liu, X.~Wang, X.~Wei and F.~Yang,
+\emph{The Erd\H{o}s--Gallai bound for consecutive even cycle lengths},
+preprint, 2026.
+\href{https://arxiv.org/abs/2608.27404}{arXiv:2608.27404}.
+
+\bibitem{EG}
+P.~Erd\H{o}s and T.~Gallai,
+\emph{On maximal paths and circuits of graphs},
+Acta Math. Acad. Sci. Hungar. \textbf{10} (1959), 337--356.
+
+\bibitem{GM}
+J.~Gao and J.~Ma,
+\emph{A conjecture of Verstra\"ete on vertex-disjoint cycles},
+SIAM J. Discrete Math. \textbf{34} (2020), 1290--1301.
+\href{https://doi.org/10.1137/19M1267738}
+{doi:10.1137/19M1267738}.
+\href{https://arxiv.org/abs/1906.03206}{arXiv:1906.03206}.
+
+\bibitem{GLMX}
+J.~Gao, B.~Li, J.~Ma and T.~Xie,
+\emph{On two cycles of consecutive even lengths},
+J. Graph Theory \textbf{106} (2024), 225--238.
+\href{https://doi.org/10.1002/jgt.23074}
+{doi:10.1002/jgt.23074}.
+\href{https://arxiv.org/abs/2210.03959}{arXiv:2210.03959}.
+
+\bibitem{LM}
+C.-H.~Liu and J.~Ma,
+\emph{Cycle lengths and minimum degree of graphs},
+J. Combin. Theory Ser. B \textbf{128} (2018), 66--95.
+\href{https://arxiv.org/abs/1508.07912}{arXiv:1508.07912}.
+
+\bibitem{LWZ}
+H.~Lin, G.~Wang and W.~Zhou,
+\emph{A strengthening on consecutive odd cycles in graphs
+of given minimum degree},
+J. Graph Theory, 2025.
+\href{https://doi.org/10.1002/jgt.23281}
+{doi:10.1002/jgt.23281}.
+\href{https://arxiv.org/abs/2410.00648}{arXiv:2410.00648}.
+
+\bibitem{Verstraete2002}
+J.~Verstra\"ete,
+\emph{A note on vertex-disjoint cycles},
+Combin. Probab. Comput. \textbf{11} (2002), 97--102.
+\href{https://doi.org/10.1017/S0963548301004904}
+{doi:10.1017/S0963548301004904}.
+
+\end{thebibliography}
+
+\end{document}

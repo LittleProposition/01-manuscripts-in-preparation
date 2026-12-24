@@ -7,7 +7,11 @@
 - [Mixed off-diagonal Ramsey numbers](https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/) — The draft gives the logarithmic exponent for multicolour Ramsey numbers r(s₁,…,sₖ,t) with fixed clique sizes, including r(3,4,t) and r(4,4,t).
 - [Induced edge spectra and the Erdős–McKay problem](https://littleproposition.github.io/01-manuscripts-in-preparation/induced-edge-spectrum/) — A proposed extension of the Kwan–Sah–Sauermann–Sawhney interval theorem to graphs whose largest clique and independent set have size at most δn.
 
+- [On the asymptotic extremal number of vertex-disjoint cycles of consecutive even lengths](https://github.com/LittleProposition/01-manuscripts-in-preparation/tree/main/verstraete-disjoint-even-cycles) — Conditional sharp asymptotic coefficient for k≥2 pairwise vertex-disjoint cycles of consecutive even lengths; proposed f_k(n)=(k(k+3)/2−1+o(1))n. Verstraëte (2002), Gao–Ma (2020), extremal graph theory; preliminary, awaiting independent verification.
+
 ## Full text
 
 - [Common independent sets in K_{s₁}-free, …, K_{sₖ}-free graphs (PDF)](https://littleproposition.github.io/01-manuscripts-in-preparation/mixed-off-diagonal-ramsey/common_independent_sets_mixed_cliques.pdf)
 - [Intervals in the induced edge spectrum of a graph (PDF)](https://littleproposition.github.io/01-manuscripts-in-preparation/induced-edge-spectrum/main.pdf)
+
+- [On the asymptotic extremal number of vertex-disjoint cycles of consecutive even lengths (TeX)](https://github.com/LittleProposition/01-manuscripts-in-preparation/blob/main/verstraete-disjoint-even-cycles/main.tex)

@@ -15,3 +15,5 @@
 - [Intervals in the induced edge spectrum of a graph (PDF)](https://littleproposition.github.io/01-manuscripts-in-preparation/induced-edge-spectrum/main.pdf)
 
 - [On the asymptotic extremal number of vertex-disjoint cycles of consecutive even lengths (TeX)](https://github.com/LittleProposition/01-manuscripts-in-preparation/blob/main/verstraete-disjoint-even-cycles/main.tex)
+
+- [On the asymptotic extremal number of vertex-disjoint cycles of consecutive even lengths (PDF)](https://github.com/LittleProposition/01-manuscripts-in-preparation/blob/main/verstraete-disjoint-even-cycles/main.pdf)

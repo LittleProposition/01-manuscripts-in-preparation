@@ -1,6 +1,6 @@
 # On the asymptotic extremal number of vertex-disjoint cycles of consecutive even lengths
 
-[LaTeX manuscript](./main.tex)
+[PDF manuscript](./main.pdf) · [LaTeX manuscript](./main.tex)
 
 **Status:** Anonymous preliminary manuscript in preparation. The upper bound is conditional on candidate short-cycle and weighted estimates, and the proof requires independent verification. No claim of priority is made.
 

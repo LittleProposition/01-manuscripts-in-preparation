@@ -43,7 +43,7 @@ Let $f_k(n)$ be the maximum number of edges in an $n$-vertex graph containing no
 
 The lower bound is established by a clique of size $k(k+3)/2-1$ joined to an independent set with one additional edge. The manuscript presents a conditional upper-bound argument with the matching coefficient, using short-cycle estimates, a small exceptional set, repeatable prescribed-endpoint paths, and weighted edge budgets. The short-cycle and weighted lemmas remain to be independently verified. If confirmed, the formula strengthens the sufficiently-large-order version of Verstraëte's 2002 conjecture.
 
-[TeX](./verstraete-disjoint-even-cycles/main.tex) · [Notes](./verstraete-disjoint-even-cycles/README.md)
+[PDF](./verstraete-disjoint-even-cycles/main.pdf) · [TeX](./verstraete-disjoint-even-cycles/main.tex) · [Notes](./verstraete-disjoint-even-cycles/README.md)
 
 **Problem and background**  
 [Verstraëte, A Note on Vertex-Disjoint Cycles, Conjecture 5 (2002)](https://doi.org/10.1017/S0963548301004904) · [Gao and Ma, A Conjecture of Verstraëte on Vertex-Disjoint Cycles (2020)](https://doi.org/10.1137/19M1267738) · [Gao–Li–Ma–Xie (2024)](https://doi.org/10.1002/jgt.23074)

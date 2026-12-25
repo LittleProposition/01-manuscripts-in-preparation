@@ -2,13 +2,13 @@
 
 [PDF manuscript](./main.pdf) · [LaTeX manuscript](./main.tex)
 
-**Status:** Anonymous preliminary manuscript in preparation. The upper bound is conditional on candidate short-cycle and weighted estimates, and the proof requires independent verification. No claim of priority is made.
+**Status** · Revised proof draft awaiting independent verification. No claim of priority is made.
 
 ## Original problem and candidate result
 
 Let $f_k(n)$ be the maximum number of edges in an $n$-vertex graph containing no $k$ pairwise vertex-disjoint cycles of lengths $2\ell,2\ell+2,\ldots,2\ell+2k-2$, where $\ell\ge2$. For every fixed $k\ge2$, the draft proposes the asymptotically sharp formula $f_k(n)=\left(k(k+3)/2-1+o_k(1)\right)n$. In particular the proposed leading coefficients for $k=2,3,4,5$ are $4,8,13,19$.
 
-The lower bound is established by a clique of size $k(k+3)/2-1$ joined to an independent set with one additional edge. The manuscript presents a conditional upper-bound argument with the matching coefficient, using short-cycle estimates, a small exceptional set, repeatable prescribed-endpoint paths, and weighted edge budgets. The short-cycle and weighted lemmas remain to be independently verified. If confirmed, the formula strengthens the sufficiently-large-order version of Verstraëte's 2002 conjecture.
+The lower bound is established by a clique of size $k(k+3)/2-1$ joined to an independent set with one additional edge. The revised draft gives a proof of the matching asymptotic upper bound using short cycles, a small exceptional set and paths with prescribed endpoints. For $k=3,4$, the appendix includes Python code for three finite checks covering 561,239 incidence patterns. The proof awaits independent review.
 
 For fixed $k\ge2$, put $s=k(k+3)/2$. The draft proves $f_k(n)\ge(s-1)n-\binom{s}{2}+1$ for sufficiently large $n$ and proposes the matching asymptotic upper bound. Verstraëte's original conjecture asks for the average degree threshold $(k+1)(k+2)$; Gao and Ma proved it for fixed $k\ge19$ and sufficiently large $n$. This draft does not claim to solve the finite-order problem. For $k=1$, $f_1(n)=\lfloor3(n-1)/2\rfloor$.
 
